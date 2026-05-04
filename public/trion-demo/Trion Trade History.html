@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Trion · Trade History</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="trion.css">
+</head>
+<body data-accent="amber" data-density="balanced">
+<div class="app">
+  <div id="shell-root" style="display:contents"></div>
+  <main class="page-main">
+    <div class="page-head">
+      <div><div class="page-title"><span class="crumb">// Trading /</span> Trade History</div><div class="page-sub">Paper · 184 trades · 30d window</div></div>
+      <div class="page-actions"><button class="btn">Filter</button><button class="btn">Export CSV</button></div>
+    </div>
+
+    <div class="kpi-strip">
+      <div class="kpi"><div class="lbl">Total Trades</div><div class="val">184</div><div class="delta dim">28 today</div></div>
+      <div class="kpi"><div class="lbl">Win Rate</div><div class="val pos">64.1%</div><div class="delta dim">118 W · 66 L</div></div>
+      <div class="kpi"><div class="lbl">Net P&amp;L</div><div class="val pos">+$1,824.40</div><div class="delta dim">30d realized</div></div>
+      <div class="kpi"><div class="lbl">Best Trade</div><div class="val pos">+$142.18</div><div class="delta dim">BTC long · Apr 14</div></div>
+      <div class="kpi"><div class="lbl">Worst Trade</div><div class="val neg">-$78.40</div><div class="delta dim">EMA cross · Apr 22</div></div>
+    </div>
+
+    <section class="panel">
+      <div class="panel-head"><span class="dot"></span><span class="title">Trade Ledger</span><span class="chip">latest 20</span><div class="right"><span class="chip">filter: all</span><span class="chip mono">sort: time desc</span></div></div>
+      <div class="panel-body tight">
+        <table class="table">
+          <thead><tr><th>#</th><th>Closed</th><th>Symbol</th><th>Side</th><th>Size</th><th>Entry</th><th>Exit</th><th>P&amp;L</th><th>%</th><th>Held</th><th>Strategy</th><th>Reason</th></tr></thead>
+          <tbody>
+            <tr><td class="dim">184</td><td class="dim">11:48:02</td><td class="sym">BTC/USD</td><td><span class="side-tag long">LONG</span></td><td>0.040</td><td>62,350</td><td>63,402</td><td class="pos">+$42.10</td><td class="pos">+1.69%</td><td class="dim">3h 12m</td><td>RSI MR</td><td class="dim">TP hit</td></tr>
+            <tr><td class="dim">183</td><td class="dim">10:22:41</td><td class="sym">SOL/USD</td><td><span class="side-tag long">LONG</span></td><td>3.0</td><td>149.40</td><td>143.30</td><td class="neg">-$18.40</td><td class="neg">-4.08%</td><td class="dim">42m</td><td>Breakout Fade</td><td class="dim">SL hit</td></tr>
+            <tr><td class="dim">182</td><td class="dim">09:14:18</td><td class="sym">ETH/USD</td><td><span class="side-tag short">SHORT</span></td><td>0.50</td><td>3,210</td><td>3,148</td><td class="pos">+$31.20</td><td class="pos">+1.93%</td><td class="dim">1h 50m</td><td>Trend FU v2</td><td class="dim">TP hit</td></tr>
+            <tr><td class="dim">181</td><td class="dim">07:32:02</td><td class="sym">AVAX/USD</td><td><span class="side-tag long">LONG</span></td><td>2.4</td><td>37.18</td><td>38.25</td><td class="pos">+$12.80</td><td class="pos">+2.88%</td><td class="dim">2h 04m</td><td>RSI MR</td><td class="dim">TP hit</td></tr>
+            <tr><td class="dim">180</td><td class="dim">06:50:14</td><td class="sym">ARB/USD</td><td><span class="side-tag long">LONG</span></td><td>240</td><td>1.045</td><td>1.080</td><td class="pos">+$8.40</td><td class="pos">+3.34%</td><td class="dim">28m</td><td>Trend FU v2</td><td class="dim">manual close</td></tr>
+            <tr><td class="dim">179</td><td class="dim">04:18:21</td><td class="sym">LINK/USD</td><td><span class="side-tag short">SHORT</span></td><td>20</td><td>17.05</td><td>17.36</td><td class="neg">-$6.20</td><td class="neg">-1.81%</td><td class="dim">1h 14m</td><td>EMA Cross</td><td class="dim">SL hit</td></tr>
+            <tr><td class="dim">178</td><td class="dim">02:14:08</td><td class="sym">BTC/USD</td><td><span class="side-tag long">LONG</span></td><td>0.038</td><td>61,920</td><td>62,581</td><td class="pos">+$25.10</td><td class="pos">+1.07%</td><td class="dim">4h 22m</td><td>RSI MR</td><td class="dim">TP hit</td></tr>
+            <tr><td class="dim">177</td><td class="dim">May 1 · 22:18</td><td class="sym">DOGE/USD</td><td><span class="side-tag long">LONG</span></td><td>1500</td><td>0.158</td><td>0.162</td><td class="pos">+$6.00</td><td class="pos">+2.53%</td><td class="dim">3h 02m</td><td>Trend FU v2</td><td class="dim">TP hit</td></tr>
+            <tr><td class="dim">176</td><td class="dim">May 1 · 19:02</td><td class="sym">SOL/USD</td><td><span class="side-tag long">LONG</span></td><td>2.8</td><td>146.20</td><td>149.10</td><td class="pos">+$8.12</td><td class="pos">+1.98%</td><td class="dim">1h 40m</td><td>RSI MR</td><td class="dim">TP hit</td></tr>
+            <tr><td class="dim">175</td><td class="dim">May 1 · 16:48</td><td class="sym">ETH/USD</td><td><span class="side-tag long">LONG</span></td><td>0.55</td><td>3,180</td><td>3,142</td><td class="neg">-$20.90</td><td class="neg">-1.20%</td><td class="dim">2h 12m</td><td>Breakout Fade</td><td class="dim">SL hit</td></tr>
+            <tr><td class="dim">174</td><td class="dim">May 1 · 14:02</td><td class="sym">XRP/USD</td><td><span class="side-tag short">SHORT</span></td><td>120</td><td>0.541</td><td>0.534</td><td class="pos">+$8.40</td><td class="pos">+1.29%</td><td class="dim">52m</td><td>Trend FU v2</td><td class="dim">manual close</td></tr>
+            <tr><td class="dim">173</td><td class="dim">May 1 · 11:18</td><td class="sym">BTC/USD</td><td><span class="side-tag long">LONG</span></td><td>0.041</td><td>61,420</td><td>62,142</td><td class="pos">+$29.60</td><td class="pos">+1.18%</td><td class="dim">5h 14m</td><td>RSI MR</td><td class="dim">TP hit</td></tr>
+            <tr><td class="dim">172</td><td class="dim">May 1 · 08:42</td><td class="sym">AVAX/USD</td><td><span class="side-tag short">SHORT</span></td><td>3.2</td><td>38.80</td><td>39.62</td><td class="neg">-$26.20</td><td class="neg">-2.11%</td><td class="dim">1h 50m</td><td>Breakout Fade</td><td class="dim">SL hit</td></tr>
+            <tr><td class="dim">171</td><td class="dim">May 1 · 03:18</td><td class="sym">SOL/USD</td><td><span class="side-tag short">SHORT</span></td><td>4.0</td><td>148.90</td><td>146.40</td><td class="pos">+$10.00</td><td class="pos">+1.68%</td><td class="dim">2h 04m</td><td>Breakout Fade</td><td class="dim">TP hit</td></tr>
+            <tr><td class="dim">170</td><td class="dim">Apr 30 · 22:18</td><td class="sym">ETH/USD</td><td><span class="side-tag long">LONG</span></td><td>0.60</td><td>3,094</td><td>3,158</td><td class="pos">+$38.40</td><td class="pos">+2.07%</td><td class="dim">3h 18m</td><td>Trend FU v2</td><td class="dim">TP hit</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="tweaks-panel.jsx"></script>
+<div id="tweaks-root"></div>
+<script>window.TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{"accent":"amber","density":"balanced"}/*EDITMODE-END*/;</script>
+<script type="text/babel" src="trion-tweaks.jsx"></script>
+<script src="trion-shell.js"></script>
+<script>
+TrionShell.render({ active: 'history' });
+document.querySelector('.app').style.gridTemplateColumns = '200px 1fr';
+document.querySelector('.app').style.gridTemplateAreas = '"title title" "topbar topbar" "sidebar main"';
+</script>
+</body>
+</html>

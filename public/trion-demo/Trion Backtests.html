@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Trion · Backtests</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="trion.css">
+</head>
+<body data-accent="amber" data-density="balanced">
+
+<div class="app">
+  <div id="shell-root" style="display:contents"></div>
+
+  <main class="page-main">
+    <div class="page-head">
+      <div>
+        <div class="page-title">
+          <span class="crumb">// Trading /</span>
+          Backtests
+        </div>
+        <div class="page-sub">14 runs · 4 strategies · last completed 14:01:08</div>
+      </div>
+      <div class="page-actions">
+        <button class="btn">Compare</button>
+        <button class="btn">Templates</button>
+        <button class="btn primary">+ New Run</button>
+      </div>
+    </div>
+
+    <!-- KPI strip -->
+    <div class="kpi-strip">
+      <div class="kpi"><div class="lbl">Total Runs</div><div class="val">14</div><div class="delta dim">3 queued · 1 running</div></div>
+      <div class="kpi"><div class="lbl">Best Sharpe</div><div class="val pos">2.41</div><div class="delta dim">RSI MR · 90d</div></div>
+      <div class="kpi"><div class="lbl">Best Net</div><div class="val pos">+18.2%</div><div class="delta dim">Trend Follow v2</div></div>
+      <div class="kpi"><div class="lbl">Worst DD</div><div class="val neg">-12.4%</div><div class="delta dim">EMA Cross</div></div>
+      <div class="kpi"><div class="lbl">Avg Run Time</div><div class="val">8.2<span class="dim" style="font-size:14px">s</span></div><div class="delta dim">over 30d window</div></div>
+    </div>
+
+    <!-- Run config + result viewer -->
+    <div class="grid-bt" style="margin-bottom:14px">
+      <!-- Selected run results -->
+      <section class="panel">
+        <div class="panel-head">
+          <span class="dot"></span>
+          <span class="title">Run · bt-021 · RSI Mean-Revert</span>
+          <span class="badge ok">Complete</span>
+          <div class="right">
+            <span class="chip mono">BTC/USD · 15m</span>
+            <span class="chip mono">2026-04-01 → 2026-04-30</span>
+          </div>
+        </div>
+        <div class="curve-wrap" id="bt-chart">
+          <div class="curve-overlay">
+            net <b class="pos">+12.4%</b><br/>
+            sharpe <b>2.18</b><br/>
+            max dd <b class="neg">-3.2%</b><br/>
+            trades <b>48</b>
+          </div>
+        </div>
+        <div class="panel-body" style="border-top:1px solid var(--line); padding:0">
+          <div style="display:grid; grid-template-columns: repeat(6, 1fr); border-top: 1px solid var(--line);">
+            <div class="kpi" style="border-right:1px solid var(--line)"><div class="lbl">Win Rate</div><div class="val" style="font-size:18px" >68.8%</div></div>
+            <div class="kpi" style="border-right:1px solid var(--line)"><div class="lbl">Profit Factor</div><div class="val" style="font-size:18px">2.14</div></div>
+            <div class="kpi" style="border-right:1px solid var(--line)"><div class="lbl">Avg Trade</div><div class="val pos" style="font-size:18px">+$26.40</div></div>
+            <div class="kpi" style="border-right:1px solid var(--line)"><div class="lbl">Avg Win / Loss</div><div class="val" style="font-size:18px">1 : 0.47</div></div>
+            <div class="kpi" style="border-right:1px solid var(--line)"><div class="lbl">Sortino</div><div class="val" style="font-size:18px">3.12</div></div>
+            <div class="kpi"><div class="lbl">Calmar</div><div class="val" style="font-size:18px">3.88</div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Run config -->
+      <section class="panel">
+        <div class="panel-head">
+          <span class="dot"></span>
+          <span class="title">Run Config</span>
+          <span class="chip">editable</span>
+        </div>
+        <div class="panel-body" style="font-family:var(--mono); font-size:11.5px;">
+          <div style="display:grid; grid-template-columns: 110px 1fr; row-gap:10px; column-gap:14px;">
+            <div class="dim">strategy</div><div style="color:var(--txt-0)">RSI Mean-Revert</div>
+            <div class="dim">market</div><div style="color:var(--txt-0)">BTC/USD · binance</div>
+            <div class="dim">timeframe</div><div style="color:var(--txt-0)">15m</div>
+            <div class="dim">window</div><div style="color:var(--txt-0)">2026-04-01 → 2026-04-30</div>
+            <div class="dim">capital</div><div style="color:var(--txt-0)">$10,000.00</div>
+            <div class="dim">fee model</div><div style="color:var(--txt-0)">0.04% taker</div>
+            <div class="dim">slippage</div><div style="color:var(--txt-0)">0.5 bp</div>
+            <div class="dim">rsi.period</div><div style="color:var(--txt-0)">14</div>
+            <div class="dim">rsi.buy</div><div style="color:var(--txt-0)">≤ 30</div>
+            <div class="dim">rsi.sell</div><div style="color:var(--txt-0)">≥ 70</div>
+            <div class="dim">stop loss</div><div style="color:var(--txt-0)">1.2%</div>
+            <div class="dim">take profit</div><div style="color:var(--txt-0)">2.8%</div>
+            <div class="dim">max pos</div><div style="color:var(--txt-0)">3 concurrent</div>
+          </div>
+          <div style="margin-top:14px; display:flex; gap:8px;">
+            <button class="btn">Clone</button>
+            <button class="btn">Edit Params</button>
+            <button class="btn primary">Re-run</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Run history table -->
+    <section class="panel" style="margin-bottom:14px">
+      <div class="panel-head">
+        <span class="dot"></span>
+        <span class="title">Run History</span>
+        <span class="chip">14 runs</span>
+        <div class="right">
+          <span class="chip">queue · 3</span>
+          <span class="chip mono">filter: all</span>
+        </div>
+      </div>
+      <div class="panel-body tight">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>ID</th><th>Strategy</th><th>Market</th><th>TF</th><th>Window</th>
+              <th>Net</th><th>Sharpe</th><th>Max DD</th><th>Trades</th><th>Status</th><th>Started</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="background:rgba(255,176,32,.05); border-left:2px solid var(--acc)">
+              <td class="sym info">bt-021</td><td>RSI Mean-Revert</td><td>BTC/USD</td><td>15m</td><td class="dim">04-01 → 04-30</td>
+              <td class="pos">+12.4%</td><td>2.18</td><td class="neg">-3.2%</td><td>48</td><td><span class="badge ok">complete</span></td><td class="dim">14:01:08</td>
+            </tr>
+            <tr><td class="sym info">bt-020</td><td>Trend Follow v2</td><td>ETH/USD</td><td>1h</td><td class="dim">02-01 → 04-30</td>
+              <td class="pos">+18.2%</td><td>1.94</td><td class="neg">-5.8%</td><td>32</td><td><span class="badge ok">complete</span></td><td class="dim">13:42:21</td></tr>
+            <tr><td class="sym info">bt-019</td><td>Breakout Fade</td><td>SOL/USD</td><td>15m</td><td class="dim">04-01 → 04-30</td>
+              <td class="pos">+4.1%</td><td>0.92</td><td class="neg">-7.4%</td><td>62</td><td><span class="badge ok">complete</span></td><td class="dim">12:18:04</td></tr>
+            <tr><td class="sym info">bt-018</td><td>RSI Mean-Revert</td><td>BTC/USD</td><td>5m</td><td class="dim">04-15 → 04-30</td>
+              <td class="pos">+6.8%</td><td>2.41</td><td class="neg">-2.1%</td><td>104</td><td><span class="badge ok">complete</span></td><td class="dim">11:50:33</td></tr>
+            <tr><td class="sym info">bt-017</td><td>EMA Cross</td><td>BTC/USD</td><td>1h</td><td class="dim">01-01 → 04-30</td>
+              <td class="neg">-4.2%</td><td class="neg">-0.32</td><td class="neg">-12.4%</td><td>18</td><td><span class="badge crit">poor fit</span></td><td class="dim">10:14:08</td></tr>
+            <tr><td class="sym info">bt-016</td><td>Trend Follow v2</td><td>AVAX/USD</td><td>1h</td><td class="dim">03-01 → 04-30</td>
+              <td class="pos">+9.1%</td><td>1.42</td><td class="neg">-4.9%</td><td>22</td><td><span class="badge ok">complete</span></td><td class="dim">09:42:18</td></tr>
+            <tr><td class="sym info">bt-015</td><td>RSI Mean-Revert</td><td>ETH/USD</td><td>15m</td><td class="dim">04-01 → 04-30</td>
+              <td class="pos">+8.4%</td><td>1.88</td><td class="neg">-3.8%</td><td>54</td><td><span class="badge ok">complete</span></td><td class="dim">08:31:52</td></tr>
+            <tr><td class="sym info">bt-022</td><td>RSI Mean-Revert</td><td>BTC/USD</td><td>15m</td><td class="dim">01-01 → 04-30</td>
+              <td class="dim">—</td><td class="dim">—</td><td class="dim">—</td><td class="dim">—</td><td><span class="badge info">running 42%</span></td><td class="dim">14:02:18</td></tr>
+            <tr><td class="sym info">bt-023</td><td>Breakout Fade</td><td>ARB/USD</td><td>15m</td><td class="dim">04-01 → 04-30</td>
+              <td class="dim">—</td><td class="dim">—</td><td class="dim">—</td><td class="dim">—</td><td><span class="badge neutral">queued</span></td><td class="dim">—</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Param sweep -->
+    <div class="grid-2">
+      <section class="panel">
+        <div class="panel-head">
+          <span class="dot"></span>
+          <span class="title">Parameter Sweep · RSI(period) × SL(%)</span>
+          <span class="chip">heatmap · sharpe</span>
+        </div>
+        <div class="panel-body">
+          <div class="heatmap" id="heatmap"></div>
+          <div class="dim mono small" style="margin-top:8px; text-align:right">cells = sharpe ratio · brighter = better</div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <span class="dot"></span>
+          <span class="title">Trade Distribution · bt-021</span>
+          <span class="chip">P&amp;L per trade</span>
+        </div>
+        <div class="curve-wrap" id="histogram" style="height:240px"></div>
+      </section>
+    </div>
+
+  </main>
+</div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="tweaks-panel.jsx"></script>
+<div id="tweaks-root"></div>
+<script>
+window.TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+  "accent": "amber",
+  "density": "balanced"
+}/*EDITMODE-END*/;
+</script>
+<script type="text/babel" src="trion-tweaks.jsx"></script>
+
+<script src="trion-shell.js"></script>
+<script>
+TrionShell.render({ active: 'backtests' });
+document.querySelector('.app').style.gridTemplateColumns = '200px 1fr';
+document.querySelector('.app').style.gridTemplateAreas = '"title title" "topbar topbar" "sidebar main"';
+
+// equity curve for bt-021
+(function(){
+  const el = document.getElementById('bt-chart');
+  if (!el) return;
+  const w = 1200, h = 280;
+  const padL = 8, padR = 60, padT = 14, padB = 14;
+  const N = 120;
+  let v = 10000;
+  const data = [];
+  for (let i=0;i<N;i++){ v += (Math.random()-.42) * 28; data.push(v); }
+  data[N-1] = 11240;
+  const min = Math.min(...data), max = Math.max(...data);
+  const range = max - min || 1;
+  const pts = data.map((p,i) => [
+    padL + (i/(N-1))*(w-padL-padR),
+    padT + (1-(p-min)/range)*(h-padT-padB)
+  ]);
+  const line = pts.map((p,i) => (i===0?'M':'L')+p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
+  const area = line + ` L${pts[pts.length-1][0]},${h-padB} L${pts[0][0]},${h-padB} Z`;
+  let labels = '';
+  for (let i=0;i<5;i++){
+    const p = min + (range*i/4);
+    const y = padT + (1-(p-min)/range)*(h-padT-padB);
+    labels += `<line x1="${padL}" x2="${w-padR}" y1="${y}" y2="${y}" stroke="var(--line)" stroke-dasharray="2,3" stroke-width="1"/>
+      <text x="${w-padR+6}" y="${y+3}" fill="var(--txt-3)" font-family="JetBrains Mono" font-size="9.5">$${Math.round(p).toLocaleString()}</text>`;
+  }
+  // mark trade entries (random pts)
+  let dots = '';
+  for (let i=0; i<14; i++){
+    const idx = Math.floor(Math.random()*N);
+    const p = pts[idx];
+    const buy = Math.random() > .5;
+    dots += `<circle cx="${p[0]}" cy="${p[1]}" r="2.5" fill="${buy?'var(--pos)':'var(--neg)'}" opacity=".9"/>`;
+  }
+  el.insertAdjacentHTML('beforeend', `
+    <svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none">
+      ${labels}
+      <path d="${area}" fill="rgba(0,255,157,.12)"/>
+      <path d="${line}" fill="none" stroke="var(--pos)" stroke-width="1.6" filter="drop-shadow(0 0 4px rgba(0,255,157,.35))"/>
+      ${dots}
+    </svg>
+  `);
+})();
+
+// heatmap
+(function(){
+  const el = document.getElementById('heatmap');
+  if (!el) return;
+  const cols = ['SL 0.8%','SL 1.0%','SL 1.2%','SL 1.5%','SL 2.0%'];
+  const rows = ['8','10','12','14','16','20'];
+  el.style.gridTemplateColumns = `60px repeat(${cols.length}, 1fr)`;
+  let html = '<div class="hm-cell head"></div>';
+  cols.forEach(c => html += `<div class="hm-cell head">${c}</div>`);
+  rows.forEach((r,ri) => {
+    html += `<div class="hm-cell head">RSI ${r}</div>`;
+    cols.forEach((c,ci) => {
+      // synthetic sharpe: highest near center
+      const dx = ci - 2, dy = ri - 2;
+      const s = 2.4 - (dx*dx + dy*dy)*0.18 + (Math.random()-.5)*0.3;
+      const intensity = Math.max(0, Math.min(1, (s - 0.5) / 2));
+      const color = intensity > 0.6 ? `rgba(0,255,157,${intensity*0.5})` :
+                    intensity > 0.3 ? `rgba(255,176,32,${intensity*0.5})` :
+                                       `rgba(255,46,68,${(1-intensity)*0.4})`;
+      const txtColor = intensity > 0.6 ? 'var(--pos)' : intensity > 0.3 ? 'var(--warn)' : 'var(--txt-2)';
+      html += `<div class="hm-cell" style="background:${color}; color:${txtColor}">${s.toFixed(2)}</div>`;
+    });
+  });
+  el.innerHTML = html;
+})();
+
+// histogram
+(function(){
+  const el = document.getElementById('histogram');
+  if (!el) return;
+  const w = 600, h = 240;
+  const padL = 30, padR = 16, padT = 14, padB = 30;
+  // 14 bins, normal-ish around +25
+  const bins = [1, 2, 3, 5, 7, 9, 11, 8, 5, 3, 2, 1, 1, 0];
+  const labels = ['-80','-60','-40','-20','0','+10','+20','+30','+40','+60','+80','+100','+120','+140'];
+  const max = Math.max(...bins);
+  const bw = (w - padL - padR) / bins.length;
+  let bars = '';
+  bins.forEach((v,i) => {
+    const x = padL + i*bw + 2;
+    const bh = (v/max) * (h - padT - padB);
+    const y = h - padB - bh;
+    const positive = i >= 4;
+    const color = positive ? 'rgba(0,255,157,.7)' : 'rgba(255,46,68,.7)';
+    const stroke = positive ? 'var(--pos)' : 'var(--neg)';
+    bars += `<rect x="${x}" y="${y}" width="${bw-4}" height="${bh}" fill="${color}" stroke="${stroke}" stroke-width="1"/>`;
+    bars += `<text x="${x + (bw-4)/2}" y="${h - padB + 12}" fill="var(--txt-3)" font-family="JetBrains Mono" font-size="8.5" text-anchor="middle">${labels[i]}</text>`;
+  });
+  // zero line
+  const zeroX = padL + 4*bw;
+  bars += `<line x1="${zeroX}" x2="${zeroX}" y1="${padT}" y2="${h-padB}" stroke="var(--txt-3)" stroke-dasharray="3,3" stroke-width="1" opacity=".5"/>`;
+  bars += `<text x="${zeroX}" y="${padT+10}" fill="var(--txt-3)" font-family="JetBrains Mono" font-size="9" text-anchor="middle">break-even</text>`;
+  el.innerHTML = `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid meet" style="width:100%; height:100%">${bars}</svg>`;
+})();
+</script>
+</body>
+</html>

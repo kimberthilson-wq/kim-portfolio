@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Trion · Signals</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="trion.css">
+</head>
+<body data-accent="amber" data-density="balanced">
+<div class="app">
+  <div id="shell-root" style="display:contents"></div>
+  <main class="page-main">
+    <div class="page-head">
+      <div>
+        <div class="page-title"><span class="crumb">// Trading /</span> Signals</div>
+        <div class="page-sub">Live signal feed · 12 active · 4 strategies emitting</div>
+      </div>
+      <div class="page-actions">
+        <button class="btn">Filter</button>
+        <button class="btn">Export</button>
+        <button class="btn primary">⏸ Pause Feed</button>
+      </div>
+    </div>
+
+    <div class="kpi-strip">
+      <div class="kpi"><div class="lbl">Active Signals</div><div class="val">12</div><div class="delta dim">across 4 strategies</div></div>
+      <div class="kpi"><div class="lbl">BUY</div><div class="val pos">5</div><div class="delta dim">avg conf 71%</div></div>
+      <div class="kpi"><div class="lbl">SELL</div><div class="val neg">3</div><div class="delta dim">avg conf 68%</div></div>
+      <div class="kpi"><div class="lbl">HOLD</div><div class="val warn">4</div><div class="delta dim">avg conf 54%</div></div>
+      <div class="kpi"><div class="lbl">Last Emit</div><div class="val">14:02:18</div><div class="delta dim">2s ago · publisher</div></div>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:14px">
+      <section class="panel">
+        <div class="panel-head"><span class="dot"></span><span class="title">Signal Distribution · Last 24h</span><span class="chip">by hour</span></div>
+        <div class="curve-wrap" id="dist" style="height:200px"></div>
+      </section>
+      <section class="panel">
+        <div class="panel-head"><span class="dot"></span><span class="title">Signal Quality · Avg Confidence</span><span class="chip">by strategy</span></div>
+        <div class="panel-body tight">
+          <div class="alloc-list">
+            <div class="alloc-row"><span class="sym">RSI Mean-Revert</span><div class="alloc-bar"><div class="fill" style="width:74%; background: linear-gradient(90deg, var(--pos), rgba(0,255,157,.5)); box-shadow: 0 0 6px var(--pos-glow);"></div></div><span class="pct">74%</span><span class="amt">42 sig</span></div>
+            <div class="alloc-row"><span class="sym">Trend Follow v2</span><div class="alloc-bar"><div class="fill" style="width:68%; background: linear-gradient(90deg, var(--info), rgba(0,217,255,.5)); box-shadow: 0 0 6px var(--info-glow);"></div></div><span class="pct">68%</span><span class="amt">28 sig</span></div>
+            <div class="alloc-row"><span class="sym">Breakout Fade</span><div class="alloc-bar"><div class="fill" style="width:58%; background: linear-gradient(90deg, var(--warn), rgba(255,176,32,.5)); box-shadow: 0 0 6px var(--warn-glow);"></div></div><span class="pct">58%</span><span class="amt">19 sig</span></div>
+            <div class="alloc-row"><span class="sym">EMA Cross</span><div class="alloc-bar"><div class="fill" style="width:42%"></div></div><span class="pct">42%</span><span class="amt">8 sig</span></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="panel">
+      <div class="panel-head">
+        <span class="dot"></span><span class="title">Live Signals Feed</span><span class="chip">12 active</span>
+        <div class="right"><span class="chip mono">filter: all</span><span class="chip">auto-refresh 1s</span></div>
+      </div>
+      <div class="panel-body tight">
+        <table class="table">
+          <thead><tr><th>Time</th><th>Symbol</th><th>Decision</th><th>Conf</th><th>Strategy</th><th>Trace</th><th>Trigger</th><th>Status</th><th>Action</th></tr></thead>
+          <tbody>
+            <tr><td class="dim">14:02:18</td><td class="sym">BTC/USD</td><td><span class="watch-sig hold">HOLD</span></td><td class="warn">62%</td><td>RSI Mean-Revert</td><td class="info">trace-021</td><td class="dim">rsi 52 · regime sideways</td><td><span class="badge info">advisory</span></td><td><span class="btn" style="padding:3px 8px;font-size:9.5px">Inspect</span></td></tr>
+            <tr><td class="dim">14:01:42</td><td class="sym">ETH/USD</td><td><span class="watch-sig buy">BUY</span></td><td class="pos">78%</td><td>Trend Follow v2</td><td class="info">trace-020</td><td class="dim">ema cross · vol spike</td><td><span class="badge ok">executed</span></td><td><span class="btn" style="padding:3px 8px;font-size:9.5px">Inspect</span></td></tr>
+            <tr><td class="dim">14:00:14</td><td class="sym">SOL/USD</td><td><span class="watch-sig sell">SELL</span></td><td class="pos">71%</td><td>Breakout Fade</td><td class="info">trace-019</td><td class="dim">false breakout · 2σ</td><td><span class="badge ok">executed</span></td><td><span class="btn" style="padding:3px 8px;font-size:9.5px">Inspect</span></td></tr>
+            <tr><td class="dim">13:58:02</td><td class="sym">AVAX/USD</td><td><span class="watch-sig buy">BUY</span></td><td class="pos">82%</td><td>RSI Mean-Revert</td><td class="info">trace-018</td><td class="dim">rsi 28 · oversold</td><td><span class="badge ok">executed</span></td><td><span class="btn" style="padding:3px 8px;font-size:9.5px">Inspect</span></td></tr>
+            <tr><td class="dim">13:55:40</td><td class="sym">ARB/USD</td><td><span class="watch-sig buy">BUY</span></td><td class="pos">69%</td><td>Trend Follow v2</td><td class="info">trace-017</td><td class="dim">momentum · adx 32</td><td><span class="badge ok">executed</span></td><td><span class="btn" style="padding:3px 8px;font-size:9.5px">Inspect</span></td></tr>
+            <tr><td class="dim">13:51:21</td><td class="sym">LINK/USD</td><td><span class="watch-sig hold">HOLD</span></td><td class="warn">48%</td><td>RSI Mean-Revert</td><td class="info">trace-016</td><td class="dim">conf below threshold</td><td><span class="badge warn">filtered</span></td><td><span class="btn" style="padding:3px 8px;font-size:9.5px">Inspect</span></td></tr>
+            <tr><td class="dim">13:48:14</td><td class="sym">DOGE/USD</td><td><span class="watch-sig hold">HOLD</span></td><td class="warn">55%</td><td>Trend Follow v2</td><td class="info">trace-015</td><td class="dim">no clear trend</td><td><span class="badge info">advisory</span></td><td><span class="btn" style="padding:3px 8px;font-size:9.5px">Inspect</span></td></tr>
+            <tr><td class="dim">13:42:21</td><td class="sym">SOL/USD</td><td><span class="watch-sig buy">BUY</span></td><td class="pos">73%</td><td>RSI Mean-Revert</td><td class="info">trace-014</td><td class="dim">rsi 31 · bounce signal</td><td><span class="badge crit">blocked</span></td><td><span class="btn" style="padding:3px 8px;font-size:9.5px">Inspect</span></td></tr>
+            <tr><td class="dim">13:38:08</td><td class="sym">BTC/USD</td><td><span class="watch-sig sell">SELL</span></td><td class="pos">66%</td><td>Breakout Fade</td><td class="info">trace-013</td><td class="dim">resistance reject</td><td><span class="badge warn">filtered</span></td><td><span class="btn" style="padding:3px 8px;font-size:9.5px">Inspect</span></td></tr>
+            <tr><td class="dim">13:31:50</td><td class="sym">XRP/USD</td><td><span class="watch-sig hold">HOLD</span></td><td class="warn">51%</td><td>EMA Cross</td><td class="info">trace-012</td><td class="dim">choppy · low conviction</td><td><span class="badge info">advisory</span></td><td><span class="btn" style="padding:3px 8px;font-size:9.5px">Inspect</span></td></tr>
+            <tr><td class="dim">13:24:22</td><td class="sym">ETH/USD</td><td><span class="watch-sig sell">SELL</span></td><td class="pos">74%</td><td>Trend Follow v2</td><td class="info">trace-011</td><td class="dim">trend exhaustion</td><td><span class="badge ok">executed</span></td><td><span class="btn" style="padding:3px 8px;font-size:9.5px">Inspect</span></td></tr>
+            <tr><td class="dim">13:18:11</td><td class="sym">AVAX/USD</td><td><span class="watch-sig buy">BUY</span></td><td class="pos">80%</td><td>RSI Mean-Revert</td><td class="info">trace-010</td><td class="dim">rsi 26 · vol spike</td><td><span class="badge ok">executed</span></td><td><span class="btn" style="padding:3px 8px;font-size:9.5px">Inspect</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="tweaks-panel.jsx"></script>
+<div id="tweaks-root"></div>
+<script>window.TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{"accent":"amber","density":"balanced"}/*EDITMODE-END*/;</script>
+<script type="text/babel" src="trion-tweaks.jsx"></script>
+<script src="trion-shell.js"></script>
+<script>
+TrionShell.render({ active: 'signals' });
+document.querySelector('.app').style.gridTemplateColumns = '200px 1fr';
+document.querySelector('.app').style.gridTemplateAreas = '"title title" "topbar topbar" "sidebar main"';
+(function(){
+  const el = document.getElementById('dist');
+  if (!el) return;
+  const w = 800, h = 200, padL = 20, padR = 20, padT = 14, padB = 24;
+  const N = 24;
+  const buys = [], sells = [], holds = [];
+  for (let i=0;i<N;i++){ buys.push(Math.floor(Math.random()*8)); sells.push(Math.floor(Math.random()*5)); holds.push(Math.floor(Math.random()*4)); }
+  const max = Math.max(...buys.map((b,i)=>b+sells[i]+holds[i]));
+  const bw = (w-padL-padR)/N;
+  let bars = '';
+  for (let i=0;i<N;i++){
+    const x = padL + i*bw + 2;
+    const total = buys[i]+sells[i]+holds[i];
+    const bH = (buys[i]/max)*(h-padT-padB);
+    const sH = (sells[i]/max)*(h-padT-padB);
+    const hH = (holds[i]/max)*(h-padT-padB);
+    let y = h - padB;
+    bars += `<rect x="${x}" y="${y-bH}" width="${bw-4}" height="${bH}" fill="rgba(0,255,157,.7)" stroke="var(--pos)" stroke-width=".5"/>`;
+    y -= bH;
+    bars += `<rect x="${x}" y="${y-sH}" width="${bw-4}" height="${sH}" fill="rgba(255,46,68,.7)" stroke="var(--neg)" stroke-width=".5"/>`;
+    y -= sH;
+    bars += `<rect x="${x}" y="${y-hH}" width="${bw-4}" height="${hH}" fill="rgba(255,176,32,.5)" stroke="var(--warn)" stroke-width=".5"/>`;
+    if (i % 4 === 0) bars += `<text x="${x+(bw-4)/2}" y="${h-8}" fill="var(--txt-3)" font-family="JetBrains Mono" font-size="8.5" text-anchor="middle">${i}h</text>`;
+  }
+  el.innerHTML = `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid meet" style="width:100%;height:100%">${bars}</svg>`;
+})();
+</script>
+</body>
+</html>

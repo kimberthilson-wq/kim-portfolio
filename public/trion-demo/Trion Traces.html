@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Trion · Traces</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="trion.css">
+<style>
+  .trace-list { background: var(--bg-1); border: 1px solid var(--line); }
+  .trace-row { display: grid; grid-template-columns: 90px 160px 1fr 80px 80px 90px; gap: 12px; padding: 10px 14px; border-bottom: 1px solid var(--line); cursor: pointer; align-items: center; font-family: var(--mono); font-size: 11px; }
+  .trace-row:hover { background: var(--bg-2); }
+  .trace-row.active { background: rgba(255,176,0,.05); border-left: 2px solid var(--acc); padding-left: 12px; }
+  .trace-row .tid { color: var(--txt-2); }
+  .trace-row .tname { color: var(--txt-0); font-weight: 500; }
+  .trace-row .tdur { text-align: right; color: var(--txt-1); }
+  .trace-row .tspans { text-align: right; color: var(--txt-2); }
+  .trace-row .tstatus { text-align: right; }
+  .trace-detail { background: var(--bg-1); border: 1px solid var(--line); margin-top: 14px; }
+  .td-head { padding: 14px 16px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; }
+  .td-title { font-family: var(--mono); font-size: 13px; color: var(--txt-0); font-weight: 600; }
+  .td-meta { display: flex; gap: 16px; padding: 12px 16px; background: var(--bg-2); border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: 10px; }
+  .td-meta .m { display: flex; flex-direction: column; gap: 2px; }
+  .td-meta .m .l { color: var(--txt-3); letter-spacing: .12em; }
+  .td-meta .m .v { color: var(--txt-0); font-size: 11px; }
+  .waterfall { padding: 8px 0; }
+  .span-row { display: grid; grid-template-columns: 280px 1fr 60px; gap: 12px; padding: 4px 16px; align-items: center; font-family: var(--mono); font-size: 10.5px; cursor: pointer; }
+  .span-row:hover { background: var(--bg-2); }
+  .span-name { color: var(--txt-1); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .span-name .indent { color: var(--txt-3); }
+  .span-name .svc { color: var(--info); }
+  .span-bar-track { position: relative; height: 14px; background: var(--bg-3); }
+  .span-bar { position: absolute; top: 0; bottom: 0; background: linear-gradient(90deg, var(--info), var(--info-glow)); border-left: 1px solid var(--info); }
+  .span-bar.warn { background: linear-gradient(90deg, var(--warn), rgba(255,176,0,.4)); border-left-color: var(--warn); }
+  .span-bar.err { background: linear-gradient(90deg, var(--neg), rgba(255,46,68,.4)); border-left-color: var(--neg); }
+  .span-dur { text-align: right; color: var(--txt-2); }
+</style>
+</head>
+<body data-accent="amber" data-density="balanced">
+<div class="app">
+  <div id="shell-root" style="display:contents"></div>
+  <main class="page-main">
+    <div class="page-head">
+      <div><div class="page-title"><span class="crumb">// Observability /</span> Traces</div><div class="page-sub">Distributed traces · 2,847 spans/min · OpenTelemetry · last 1h</div></div>
+      <div class="page-actions">
+        <button class="btn">Last 15m</button><button class="btn">Last 1h</button><button class="btn">Last 24h</button><button class="btn primary">Search</button>
+      </div>
+    </div>
+
+    <div class="kpi-strip">
+      <div class="kpi"><div class="lbl">Traces / min</div><div class="val">142</div><div class="delta dim">avg span depth 6.2</div></div>
+      <div class="kpi"><div class="lbl">P50 latency</div><div class="val">82<span class="dim" style="font-size:14px">ms</span></div><div class="delta pos">-3ms</div></div>
+      <div class="kpi"><div class="lbl">P99 latency</div><div class="val">412<span class="dim" style="font-size:14px">ms</span></div><div class="delta neg">+18ms</div></div>
+      <div class="kpi"><div class="lbl">Error rate</div><div class="val warn">0.4<span class="dim" style="font-size:14px">%</span></div><div class="delta dim">12 / 2847</div></div>
+    </div>
+
+    <section class="trace-list">
+      <div class="trace-row" style="border-bottom-color:var(--line-2);background:var(--bg-2)">
+        <div style="color:var(--txt-3);letter-spacing:.12em;font-size:9.5px">TIME</div>
+        <div style="color:var(--txt-3);letter-spacing:.12em;font-size:9.5px">TRACE ID</div>
+        <div style="color:var(--txt-3);letter-spacing:.12em;font-size:9.5px">ROOT OPERATION</div>
+        <div style="color:var(--txt-3);letter-spacing:.12em;font-size:9.5px;text-align:right">SPANS</div>
+        <div style="color:var(--txt-3);letter-spacing:.12em;font-size:9.5px;text-align:right">DUR</div>
+        <div style="color:var(--txt-3);letter-spacing:.12em;font-size:9.5px;text-align:right">STATUS</div>
+      </div>
+      <div class="trace-row active">
+        <div>14:02:18</div><div class="tid">7a3f...c021</div><div class="tname">signal.evaluate · ETH/USD</div><div class="tspans">24</div><div class="tdur">218ms</div><div class="tstatus"><span class="badge ok">ok</span></div>
+      </div>
+      <div class="trace-row">
+        <div>14:02:14</div><div class="tid">9b1e...a847</div><div class="tname">signal.evaluate · BTC/USD</div><div class="tspans">22</div><div class="tdur">194ms</div><div class="tstatus"><span class="badge ok">ok</span></div>
+      </div>
+      <div class="trace-row">
+        <div>14:02:08</div><div class="tid">3f44...b210</div><div class="tname">order.submit · SOL/USD</div><div class="tspans">18</div><div class="tdur">412ms</div><div class="tstatus"><span class="badge warn">slow</span></div>
+      </div>
+      <div class="trace-row">
+        <div>14:01:52</div><div class="tid">c8d2...e103</div><div class="tname">model.inference · ema-cross</div><div class="tspans">8</div><div class="tdur">1.2s</div><div class="tstatus"><span class="badge crit">error</span></div>
+      </div>
+      <div class="trace-row">
+        <div>14:01:44</div><div class="tid">2e9a...4b87</div><div class="tname">signal.evaluate · ETH/USD</div><div class="tspans">24</div><div class="tdur">203ms</div><div class="tstatus"><span class="badge ok">ok</span></div>
+      </div>
+      <div class="trace-row" style="border-bottom:none">
+        <div>14:01:30</div><div class="tid">5d77...90ff</div><div class="tname">market.feed.tick</div><div class="tspans">4</div><div class="tdur">12ms</div><div class="tstatus"><span class="badge ok">ok</span></div>
+      </div>
+    </section>
+
+    <section class="trace-detail">
+      <div class="td-head">
+        <div>
+          <div class="td-title">signal.evaluate · ETH/USD</div>
+          <div style="font-family:var(--mono);font-size:10px;color:var(--txt-3);margin-top:3px">trace_id: 7a3f8e21-9c44-4a82-b3e0-2fc8d4aec021</div>
+        </div>
+        <div style="display:flex;gap:8px"><button class="btn">Logs</button><button class="btn">Metrics</button><button class="btn primary">Export Span</button></div>
+      </div>
+      <div class="td-meta">
+        <div class="m"><div class="l">DURATION</div><div class="v">218.4ms</div></div>
+        <div class="m"><div class="l">SPANS</div><div class="v">24</div></div>
+        <div class="m"><div class="l">SERVICES</div><div class="v">6</div></div>
+        <div class="m"><div class="l">ROOT</div><div class="v">api-gateway</div></div>
+        <div class="m"><div class="l">START</div><div class="v">14:02:18.142</div></div>
+        <div class="m"><div class="l">STATUS</div><div class="v" style="color:var(--pos)">OK</div></div>
+      </div>
+      <div class="waterfall" id="wf"></div>
+    </section>
+  </main>
+</div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="tweaks-panel.jsx"></script>
+<div id="tweaks-root"></div>
+<script>window.TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{"accent":"amber","density":"balanced"}/*EDITMODE-END*/;</script>
+<script type="text/babel" src="trion-tweaks.jsx"></script>
+<script src="trion-shell.js"></script>
+<script>
+TrionShell.render({ active: 'traces' });
+document.querySelector('.app').style.gridTemplateColumns = '200px 1fr';
+document.querySelector('.app').style.gridTemplateAreas = '"title title" "topbar topbar" "sidebar main"';
+(function(){
+  const total = 218.4;
+  const spans = [
+    { d:0, name:'api-gateway · POST /signal/evaluate', svc:'api-gateway', start:0, dur:218.4, kind:'ok' },
+    { d:1, name:'auth.verify-token', svc:'auth', start:1.2, dur:3.4, kind:'ok' },
+    { d:1, name:'signal.evaluate', svc:'orchestrator', start:5.8, dur:210.2, kind:'ok' },
+    { d:2, name:'feed.fetch-ohlcv', svc:'market-feed', start:7.2, dur:18.4, kind:'ok' },
+    { d:2, name:'feature.compute', svc:'feature-eng', start:26.8, dur:32.1, kind:'ok' },
+    { d:3, name:'feature.rsi', svc:'feature-eng', start:27.4, dur:8.2, kind:'ok' },
+    { d:3, name:'feature.macd', svc:'feature-eng', start:36.1, dur:11.4, kind:'ok' },
+    { d:3, name:'feature.ema-cross', svc:'feature-eng', start:48.0, dur:10.4, kind:'ok' },
+    { d:2, name:'model.inference · rsi-momentum', svc:'ml-inference', start:60.4, dur:124.8, kind:'warn' },
+    { d:3, name:'model.load-weights', svc:'ml-inference', start:60.8, dur:2.1, kind:'ok' },
+    { d:3, name:'model.forward-pass', svc:'ml-inference', start:63.2, dur:118.4, kind:'warn' },
+    { d:3, name:'model.softmax', svc:'ml-inference', start:182.0, dur:2.8, kind:'ok' },
+    { d:2, name:'risk.check-exposure', svc:'risk-engine', start:186.2, dur:14.2, kind:'ok' },
+    { d:3, name:'risk.position-size', svc:'risk-engine', start:187.0, dur:5.4, kind:'ok' },
+    { d:3, name:'risk.var-check', svc:'risk-engine', start:193.2, dur:6.8, kind:'ok' },
+    { d:2, name:'signal.publish', svc:'publisher', start:201.8, dur:8.4, kind:'ok' },
+    { d:3, name:'kafka.produce', svc:'publisher', start:202.4, dur:6.8, kind:'ok' },
+    { d:3, name:'audit.log', svc:'publisher', start:209.6, dur:0.4, kind:'ok' },
+  ];
+  const wf = document.getElementById('wf');
+  const html = spans.map((s, i) => {
+    const left = (s.start/total)*100;
+    const w = Math.max(0.4, (s.dur/total)*100);
+    const indent = '└ '.padStart(s.d*2 + 2, '  ');
+    return `<div class="span-row">
+      <div class="span-name"><span class="indent">${'  '.repeat(s.d)}${s.d>0?'└ ':''}</span><span class="svc">${s.svc}</span> · ${s.name.split(' · ').slice(-1)[0]}</div>
+      <div class="span-bar-track"><div class="span-bar ${s.kind==='warn'?'warn':s.kind==='err'?'err':''}" style="left:${left.toFixed(2)}%;width:${w.toFixed(2)}%"></div></div>
+      <div class="span-dur">${s.dur.toFixed(1)}ms</div>
+    </div>`;
+  }).join('');
+  wf.innerHTML = html;
+})();
+</script>
+</body>
+</html>

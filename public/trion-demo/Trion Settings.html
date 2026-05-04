@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Trion · Settings</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="trion.css">
+<style>
+  .settings-grid { display: grid; grid-template-columns: 220px 1fr; gap: 0; background: var(--bg-1); border: 1px solid var(--line); }
+  .settings-nav { border-right: 1px solid var(--line); background: var(--bg-2); padding: 12px 0; }
+  .sn-group { padding: 8px 14px 4px; font-family: var(--mono); font-size: 9.5px; color: var(--txt-3); letter-spacing: .15em; }
+  .sn-item { padding: 8px 14px; font-family: var(--mono); font-size: 11px; color: var(--txt-2); cursor: pointer; border-left: 2px solid transparent; }
+  .sn-item:hover { background: var(--bg-3); color: var(--txt-1); }
+  .sn-item.active { background: rgba(255,176,0,.06); color: var(--acc); border-left-color: var(--acc); }
+  .settings-body { padding: 22px 28px; }
+  .sb-section { margin-bottom: 28px; }
+  .sb-title { font-family: var(--mono); font-size: 12px; color: var(--txt-0); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; padding-bottom: 10px; border-bottom: 1px solid var(--line); margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; }
+  .sb-title .meta { color: var(--txt-3); font-weight: 400; text-transform: none; letter-spacing: 0; font-size: 10px; }
+  .field-row { display: grid; grid-template-columns: 240px 1fr 80px; gap: 16px; padding: 11px 0; border-bottom: 1px solid var(--line); align-items: center; }
+  .field-row:last-child { border-bottom: none; }
+  .field-label { font-family: var(--inter); font-size: 12px; color: var(--txt-1); }
+  .field-label .desc { color: var(--txt-3); font-size: 10.5px; margin-top: 2px; }
+  .field-control input[type=text], .field-control input[type=number], .field-control select { background: var(--bg-3); border: 1px solid var(--line-2); padding: 7px 10px; color: var(--txt-0); font-family: var(--mono); font-size: 11px; width: 100%; }
+  .field-control input:focus, .field-control select:focus { outline: none; border-color: var(--acc); }
+  .field-unit { font-family: var(--mono); font-size: 10px; color: var(--txt-3); text-align: right; }
+  .switch { width: 38px; height: 20px; background: var(--bg-3); border: 1px solid var(--line-2); position: relative; cursor: pointer; }
+  .switch::after { content: ""; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; background: var(--txt-3); transition: all .2s; }
+  .switch.on { background: rgba(255,176,0,.15); border-color: var(--acc); }
+  .switch.on::after { left: 20px; background: var(--acc); box-shadow: 0 0 6px var(--acc-glow); }
+  .seg { display: inline-flex; border: 1px solid var(--line-2); }
+  .seg span { padding: 6px 12px; font-family: var(--mono); font-size: 10.5px; color: var(--txt-2); cursor: pointer; border-right: 1px solid var(--line-2); }
+  .seg span:last-child { border-right: none; }
+  .seg span.on { background: rgba(255,176,0,.1); color: var(--acc); }
+  .key-row { display: flex; gap: 10px; align-items: center; padding: 10px 12px; background: var(--bg-2); border: 1px solid var(--line); margin-bottom: 8px; }
+  .key-row:last-child { margin-bottom: 0; }
+  .key-name { font-family: var(--mono); font-size: 11px; color: var(--txt-0); flex: 1; }
+  .key-val { font-family: var(--mono); font-size: 10.5px; color: var(--txt-3); }
+  .save-bar { position: sticky; bottom: 0; background: linear-gradient(180deg, transparent, var(--bg-0) 30%); padding: 16px 0 0; margin-top: 20px; display: flex; justify-content: flex-end; gap: 10px; border-top: 1px solid var(--line); }
+</style>
+</head>
+<body data-accent="amber" data-density="balanced">
+<div class="app">
+  <div id="shell-root" style="display:contents"></div>
+  <main class="page-main">
+    <div class="page-head">
+      <div><div class="page-title"><span class="crumb">// Admin /</span> Settings</div><div class="page-sub">workspace: trion-prod · operator: aria.k · 3 unsaved changes</div></div>
+      <div class="page-actions"><button class="btn">Cancel</button><button class="btn primary">Save Changes</button></div>
+    </div>
+
+    <section class="settings-grid">
+      <nav class="settings-nav">
+        <div class="sn-group">WORKSPACE</div>
+        <div class="sn-item">General</div>
+        <div class="sn-item">Operators &amp; Roles</div>
+        <div class="sn-item">API Keys</div>
+        <div class="sn-group">TRADING</div>
+        <div class="sn-item active">Risk &amp; Limits</div>
+        <div class="sn-item">Execution</div>
+        <div class="sn-item">Slippage Models</div>
+        <div class="sn-group">AI</div>
+        <div class="sn-item">Models &amp; Prompts</div>
+        <div class="sn-item">Confidence Thresholds</div>
+        <div class="sn-group">SYSTEM</div>
+        <div class="sn-item">Notifications</div>
+        <div class="sn-item">Webhooks</div>
+        <div class="sn-item">Audit Log</div>
+      </nav>
+
+      <div class="settings-body">
+        <div class="sb-section">
+          <div class="sb-title">Risk &amp; Limits <span class="meta">applied across all strategies · last edit 12d ago</span></div>
+
+          <div class="field-row">
+            <div class="field-label">Max position size<div class="desc">Per-symbol notional ceiling</div></div>
+            <div class="field-control"><input type="text" value="50,000"></div>
+            <div class="field-unit">USD</div>
+          </div>
+          <div class="field-row">
+            <div class="field-label">Max portfolio leverage<div class="desc">Aggregate gross / equity</div></div>
+            <div class="field-control"><input type="text" value="3.0"></div>
+            <div class="field-unit">×</div>
+          </div>
+          <div class="field-row">
+            <div class="field-label">Daily loss limit<div class="desc">Auto-halt all strategies on breach</div></div>
+            <div class="field-control"><input type="text" value="-2,500"></div>
+            <div class="field-unit">USD</div>
+          </div>
+          <div class="field-row">
+            <div class="field-label">VaR (99%, 1d)<div class="desc">Hard cap before new orders refused</div></div>
+            <div class="field-control"><input type="text" value="50,000"></div>
+            <div class="field-unit">USD</div>
+          </div>
+          <div class="field-row">
+            <div class="field-label">Drawdown circuit breaker<div class="desc">Pause strategy on rolling DD</div></div>
+            <div class="field-control"><input type="text" value="-3.0"></div>
+            <div class="field-unit">%</div>
+          </div>
+          <div class="field-row">
+            <div class="field-label">Concentration limit<div class="desc">Max % of portfolio in one symbol</div></div>
+            <div class="field-control"><input type="text" value="25"></div>
+            <div class="field-unit">%</div>
+          </div>
+        </div>
+
+        <div class="sb-section">
+          <div class="sb-title">Execution <span class="meta">order routing &amp; smart-order-router</span></div>
+          <div class="field-row">
+            <div class="field-label">Default order type<div class="desc">Used when strategy doesn't specify</div></div>
+            <div class="field-control"><div class="seg"><span>MARKET</span><span class="on">LIMIT</span><span>POST-ONLY</span><span>TWAP</span></div></div>
+            <div></div>
+          </div>
+          <div class="field-row">
+            <div class="field-label">Limit offset (bps)<div class="desc">Distance from mid for LIMIT</div></div>
+            <div class="field-control"><input type="text" value="2.5"></div>
+            <div class="field-unit">bps</div>
+          </div>
+          <div class="field-row">
+            <div class="field-label">Smart routing<div class="desc">Split orders across venues by liquidity</div></div>
+            <div class="field-control"><div class="switch on"></div></div>
+            <div></div>
+          </div>
+          <div class="field-row">
+            <div class="field-label">Cancel-on-disconnect<div class="desc">Pull resting orders if heartbeat lost &gt;3s</div></div>
+            <div class="field-control"><div class="switch on"></div></div>
+            <div></div>
+          </div>
+        </div>
+
+        <div class="sb-section">
+          <div class="sb-title">AI Confidence Thresholds <span class="meta">per-strategy gates · global fallback</span></div>
+          <div class="field-row">
+            <div class="field-label">Minimum to act<div class="desc">Below this, signal is logged but not traded</div></div>
+            <div class="field-control"><input type="text" value="0.65"></div>
+            <div class="field-unit">conf</div>
+          </div>
+          <div class="field-row">
+            <div class="field-label">Auto-execute threshold<div class="desc">Above this, skip operator approval</div></div>
+            <div class="field-control"><input type="text" value="0.85"></div>
+            <div class="field-unit">conf</div>
+          </div>
+          <div class="field-row">
+            <div class="field-label">Require human approval<div class="desc">Notional &gt; this triggers manual gate</div></div>
+            <div class="field-control"><input type="text" value="25,000"></div>
+            <div class="field-unit">USD</div>
+          </div>
+        </div>
+
+        <div class="sb-section">
+          <div class="sb-title">API Keys <span class="meta">3 active · rotated 18d ago</span></div>
+          <div class="key-row"><div class="key-name">binance-spot · trade,read</div><div class="key-val">****a82f · last used 14:02:08</div><button class="btn">Rotate</button><button class="btn">Revoke</button></div>
+          <div class="key-row"><div class="key-name">coinbase-prime · trade,read,withdraw</div><div class="key-val">****c104 · last used 14:01:52</div><button class="btn">Rotate</button><button class="btn">Revoke</button></div>
+          <div class="key-row"><div class="key-name">kraken-futures · read-only</div><div class="key-val">****88ee · last used 14:00:11</div><button class="btn">Rotate</button><button class="btn">Revoke</button></div>
+        </div>
+
+        <div class="save-bar"><button class="btn">Discard</button><button class="btn primary">Save 3 Changes</button></div>
+      </div>
+    </section>
+  </main>
+</div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="tweaks-panel.jsx"></script>
+<div id="tweaks-root"></div>
+<script>window.TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{"accent":"amber","density":"balanced"}/*EDITMODE-END*/;</script>
+<script type="text/babel" src="trion-tweaks.jsx"></script>
+<script src="trion-shell.js"></script>
+<script>
+TrionShell.render({ active: 'settings' });
+document.querySelector('.app').style.gridTemplateColumns = '200px 1fr';
+document.querySelector('.app').style.gridTemplateAreas = '"title title" "topbar topbar" "sidebar main"';
+document.querySelectorAll('.switch').forEach(s => s.addEventListener('click', () => s.classList.toggle('on')));
+document.querySelectorAll('.seg').forEach(g => g.querySelectorAll('span').forEach(b => b.addEventListener('click', () => { g.querySelectorAll('span').forEach(x=>x.classList.remove('on')); b.classList.add('on'); })));
+</script>
+</body>
+</html>

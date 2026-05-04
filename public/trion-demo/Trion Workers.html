@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Trion · Workers</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="trion.css">
+<style>
+  .worker-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .worker-card { background: var(--bg-1); border: 1px solid var(--line); padding: 14px 16px; }
+  .worker-card.down { border-color: rgba(255,46,68,.4); background: linear-gradient(180deg, rgba(255,46,68,.04), var(--bg-1)); }
+  .w-head { display: flex; justify-content: space-between; align-items: flex-start; }
+  .w-name { font-family: var(--mono); font-size: 14px; font-weight: 600; color: var(--txt-0); display: flex; align-items: center; gap: 8px; }
+  .w-name::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--pos); box-shadow: 0 0 8px var(--pos-glow); animation: pulse 1.6s ease-in-out infinite; }
+  .worker-card.down .w-name::before { background: var(--neg); box-shadow: 0 0 8px var(--acc-glow); animation: none; }
+  .w-id { font-family: var(--mono); font-size: 10px; color: var(--txt-3); letter-spacing: .12em; margin-top: 2px; }
+  .w-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+  .w-stat .l { font-family: var(--mono); font-size: 9px; color: var(--txt-3); letter-spacing: .15em; text-transform: uppercase; }
+  .w-stat .v { font-family: var(--mono); font-size: 13px; color: var(--txt-0); margin-top: 3px; font-weight: 500; }
+  .util-bar { margin-top: 10px; height: 4px; background: var(--bg-3); border: 1px solid var(--line-2); position: relative; overflow: hidden; }
+  .util-bar .f { height: 100%; background: linear-gradient(90deg, var(--info), var(--acc)); }
+</style>
+</head>
+<body data-accent="amber" data-density="balanced">
+<div class="app">
+  <div id="shell-root" style="display:contents"></div>
+  <main class="page-main">
+    <div class="page-head">
+      <div><div class="page-title"><span class="crumb">// System /</span> Workers</div><div class="page-sub">6 of 7 online · cluster eu-north-1 · last heartbeat 14:02:18.142</div></div>
+      <div class="page-actions"><button class="btn">Cluster Logs</button><button class="btn">Restart All</button><button class="btn primary">+ Spawn Worker</button></div>
+    </div>
+
+    <div class="kpi-strip">
+      <div class="kpi"><div class="lbl">Online</div><div class="val pos">6</div><div class="delta dim">of 7 declared</div></div>
+      <div class="kpi"><div class="lbl">Down</div><div class="val neg">1</div><div class="delta dim">w-ema-02 · restart loop</div></div>
+      <div class="kpi"><div class="lbl">Avg CPU</div><div class="val">38<span class="dim" style="font-size:14px">%</span></div><div class="delta dim">across cluster</div></div>
+      <div class="kpi"><div class="lbl">Avg Mem</div><div class="val">412<span class="dim" style="font-size:14px">MB</span></div><div class="delta dim">peak 680MB</div></div>
+      <div class="kpi"><div class="lbl">Msg/sec</div><div class="val">142</div><div class="delta dim">queue 0 · 0 dropped</div></div>
+    </div>
+
+    <div class="worker-grid">
+      <div class="worker-card">
+        <div class="w-head">
+          <div><div class="w-name">ws-feed-01</div><div class="w-id">id: w-feed-01 · type: market-feed</div></div>
+          <span class="badge ok">healthy</span>
+        </div>
+        <div class="w-stats">
+          <div class="w-stat"><div class="l">CPU</div><div class="v">22%</div></div>
+          <div class="w-stat"><div class="l">Mem</div><div class="v">312MB</div></div>
+          <div class="w-stat"><div class="l">Msg/s</div><div class="v">82</div></div>
+          <div class="w-stat"><div class="l">Uptime</div><div class="v">14d 02h</div></div>
+        </div>
+        <div class="util-bar"><div class="f" style="width:22%"></div></div>
+      </div>
+
+      <div class="worker-card">
+        <div class="w-head">
+          <div><div class="w-name">normalizer</div><div class="w-id">id: w-norm-01 · type: data-clean</div></div>
+          <span class="badge ok">healthy</span>
+        </div>
+        <div class="w-stats">
+          <div class="w-stat"><div class="l">CPU</div><div class="v">14%</div></div>
+          <div class="w-stat"><div class="l">Mem</div><div class="v">218MB</div></div>
+          <div class="w-stat"><div class="l">Msg/s</div><div class="v">82</div></div>
+          <div class="w-stat"><div class="l">Uptime</div><div class="v">14d 02h</div></div>
+        </div>
+        <div class="util-bar"><div class="f" style="width:14%"></div></div>
+      </div>
+
+      <div class="worker-card">
+        <div class="w-head">
+          <div><div class="w-name">feature-eng</div><div class="w-id">id: w-feat-01 · type: feature-engine</div></div>
+          <span class="badge ok">healthy</span>
+        </div>
+        <div class="w-stats">
+          <div class="w-stat"><div class="l">CPU</div><div class="v warn">68%</div></div>
+          <div class="w-stat"><div class="l">Mem</div><div class="v">512MB</div></div>
+          <div class="w-stat"><div class="l">Msg/s</div><div class="v">82</div></div>
+          <div class="w-stat"><div class="l">Uptime</div><div class="v">8d 14h</div></div>
+        </div>
+        <div class="util-bar"><div class="f" style="width:68%"></div></div>
+      </div>
+
+      <div class="worker-card">
+        <div class="w-head">
+          <div><div class="w-name">model-rsi</div><div class="w-id">id: w-rsi-04 · type: ml-inference</div></div>
+          <span class="badge ok">healthy</span>
+        </div>
+        <div class="w-stats">
+          <div class="w-stat"><div class="l">CPU</div><div class="v">42%</div></div>
+          <div class="w-stat"><div class="l">Mem</div><div class="v">680MB</div></div>
+          <div class="w-stat"><div class="l">Msg/s</div><div class="v">28</div></div>
+          <div class="w-stat"><div class="l">Uptime</div><div class="v">3d 18h</div></div>
+        </div>
+        <div class="util-bar"><div class="f" style="width:42%"></div></div>
+      </div>
+
+      <div class="worker-card">
+        <div class="w-head">
+          <div><div class="w-name">planner</div><div class="w-id">id: w-plan-01 · type: strategy-planner</div></div>
+          <span class="badge ok">healthy</span>
+        </div>
+        <div class="w-stats">
+          <div class="w-stat"><div class="l">CPU</div><div class="v">28%</div></div>
+          <div class="w-stat"><div class="l">Mem</div><div class="v">340MB</div></div>
+          <div class="w-stat"><div class="l">Msg/s</div><div class="v">12</div></div>
+          <div class="w-stat"><div class="l">Uptime</div><div class="v">14d 02h</div></div>
+        </div>
+        <div class="util-bar"><div class="f" style="width:28%"></div></div>
+      </div>
+
+      <div class="worker-card">
+        <div class="w-head">
+          <div><div class="w-name">publisher</div><div class="w-id">id: w-pub-01 · type: signal-publisher</div></div>
+          <span class="badge ok">healthy</span>
+        </div>
+        <div class="w-stats">
+          <div class="w-stat"><div class="l">CPU</div><div class="v">8%</div></div>
+          <div class="w-stat"><div class="l">Mem</div><div class="v">180MB</div></div>
+          <div class="w-stat"><div class="l">Msg/s</div><div class="v">12</div></div>
+          <div class="w-stat"><div class="l">Uptime</div><div class="v">14d 02h</div></div>
+        </div>
+        <div class="util-bar"><div class="f" style="width:8%"></div></div>
+      </div>
+
+      <div class="worker-card down">
+        <div class="w-head">
+          <div><div class="w-name">model-ema</div><div class="w-id">id: w-ema-02 · type: ml-inference</div></div>
+          <span class="badge crit">restart loop</span>
+        </div>
+        <div class="w-stats">
+          <div class="w-stat"><div class="l">CPU</div><div class="v dim">—</div></div>
+          <div class="w-stat"><div class="l">Mem</div><div class="v dim">—</div></div>
+          <div class="w-stat"><div class="l">Restarts</div><div class="v neg">14 / 1h</div></div>
+          <div class="w-stat"><div class="l">Last Err</div><div class="v" style="font-size:10px">OOM @ 14:01</div></div>
+        </div>
+        <div class="strat-acts" style="margin-top:12px; display:flex; gap:8px"><button class="btn">Inspect</button><button class="btn">Logs</button><button class="btn primary">Force Restart</button></div>
+      </div>
+    </div>
+
+    <section class="panel" style="margin-top:14px">
+      <div class="panel-head"><span class="dot"></span><span class="title">Message Queue · Last 60s</span><span class="chip">live</span><div class="right"><span class="chip mono">queue 0 · drop 0</span></div></div>
+      <div class="curve-wrap" id="msgq" style="height:200px"></div>
+    </section>
+  </main>
+</div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="tweaks-panel.jsx"></script>
+<div id="tweaks-root"></div>
+<script>window.TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{"accent":"amber","density":"balanced"}/*EDITMODE-END*/;</script>
+<script type="text/babel" src="trion-tweaks.jsx"></script>
+<script src="trion-shell.js"></script>
+<script>
+TrionShell.render({ active: 'workers' });
+document.querySelector('.app').style.gridTemplateColumns = '200px 1fr';
+document.querySelector('.app').style.gridTemplateAreas = '"title title" "topbar topbar" "sidebar main"';
+(function(){
+  const el = document.getElementById('msgq');
+  if (!el) return;
+  const w = 1200, h = 200, padL = 8, padR = 60, padT = 14, padB = 14;
+  const N = 60;
+  const data = []; for (let i=0;i<N;i++) data.push(120 + Math.random()*60 + Math.sin(i/4)*20);
+  const min = 80, max = 220;
+  const pts = data.map((p,i) => [padL + (i/(N-1))*(w-padL-padR), padT + (1-(p-min)/(max-min))*(h-padT-padB)]);
+  const line = pts.map((p,i) => (i===0?'M':'L')+p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
+  const area = line + ` L${pts[pts.length-1][0]},${h-padB} L${pts[0][0]},${h-padB} Z`;
+  let labels = '';
+  for (let i=0;i<5;i++){ const p = min + (max-min)*i/4; const y = padT + (1-(p-min)/(max-min))*(h-padT-padB); labels += `<line x1="${padL}" x2="${w-padR}" y1="${y}" y2="${y}" stroke="var(--line)" stroke-dasharray="2,3" stroke-width="1"/><text x="${w-padR+6}" y="${y+3}" fill="var(--txt-3)" font-family="JetBrains Mono" font-size="9.5">${Math.round(p)}/s</text>`; }
+  el.innerHTML = `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none">${labels}<path d="${area}" fill="rgba(0,217,255,.12)"/><path d="${line}" fill="none" stroke="var(--info)" stroke-width="1.6" filter="drop-shadow(0 0 4px rgba(0,217,255,.35))"/></svg>`;
+})();
+</script>
+</body>
+</html>

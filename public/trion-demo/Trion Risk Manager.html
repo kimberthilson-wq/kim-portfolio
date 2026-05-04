@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Trion · Risk Manager</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="trion.css">
+</head>
+<body data-accent="amber" data-density="balanced">
+
+<div class="app">
+  <div id="shell-root" style="display:contents"></div>
+
+  <main class="page-main">
+    <div class="page-head">
+      <div>
+        <div class="page-title">
+          <span class="crumb">// Trading /</span>
+          Risk Manager
+        </div>
+        <div class="page-sub">Authority: BLOCKING · 12 limits active · 0 breaches · last check 14:02:18</div>
+      </div>
+      <div class="page-actions">
+        <button class="btn">Audit Log</button>
+        <button class="btn">Test Trigger</button>
+        <button class="btn primary">Edit Limits</button>
+      </div>
+    </div>
+
+    <!-- KPI strip -->
+    <div class="kpi-strip">
+      <div class="kpi"><div class="lbl">Risk Score</div><div class="val pos">42<span class="dim" style="font-size:14px">/100</span></div><div class="delta pos">healthy</div></div>
+      <div class="kpi"><div class="lbl">Exposure</div><div class="val">38%</div><div class="delta warn">cap 60% · 22% headroom</div></div>
+      <div class="kpi"><div class="lbl">Daily VaR (95%)</div><div class="val">-$182.40</div><div class="delta dim">-1.78% of equity</div></div>
+      <div class="kpi"><div class="lbl">Open DD</div><div class="val pos">-1.2%</div><div class="delta dim">cap -8.0%</div></div>
+      <div class="kpi"><div class="lbl">Kill Switch</div><div class="val pos">ARMED</div><div class="delta dim">trigger -5% intraday</div></div>
+    </div>
+
+    <!-- Gauges row -->
+    <div class="grid-3" style="margin-bottom:14px">
+      <section class="panel">
+        <div class="panel-head"><span class="dot"></span><span class="title">Composite Risk</span><span class="chip">live</span></div>
+        <div class="gauge" id="gauge-composite"></div>
+      </section>
+      <section class="panel">
+        <div class="panel-head"><span class="dot"></span><span class="title">Capital Exposure</span><span class="chip">% of equity</span></div>
+        <div class="gauge" id="gauge-exposure"></div>
+      </section>
+      <section class="panel">
+        <div class="panel-head"><span class="dot"></span><span class="title">Concentration</span><span class="chip">HHI · 0–1</span></div>
+        <div class="gauge" id="gauge-concentration"></div>
+      </section>
+    </div>
+
+    <!-- Limits + correlation -->
+    <div class="grid-risk" style="margin-bottom:14px">
+      <!-- Risk limits -->
+      <section class="panel">
+        <div class="panel-head">
+          <span class="dot"></span>
+          <span class="title">Risk Limits</span>
+          <span class="chip">12 active</span>
+          <div class="right"><span class="badge ok">all clear</span></div>
+        </div>
+        <div class="panel-body tight" id="limits"></div>
+      </section>
+
+      <!-- Correlation matrix -->
+      <section class="panel">
+        <div class="panel-head">
+          <span class="dot"></span>
+          <span class="title">Correlation Matrix · 30d</span>
+          <span class="chip">portfolio assets</span>
+        </div>
+        <div class="panel-body">
+          <div class="heatmap" id="corr-matrix"></div>
+          <div class="dim mono small" style="margin-top:8px; text-align:right">red = high correlation · concentration risk</div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Per-asset risk + Recent events -->
+    <div class="grid-2">
+      <section class="panel">
+        <div class="panel-head">
+          <span class="dot"></span>
+          <span class="title">Per-Asset Risk</span>
+          <span class="chip">open positions</span>
+        </div>
+        <div class="panel-body tight">
+          <table class="table">
+            <thead><tr><th>Symbol</th><th>Side</th><th>Notional</th><th>Δ</th><th>Vol (ann)</th><th>1d VaR</th><th>SL Risk</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td class="sym">BTC/USD</td><td><span class="side-tag long">LONG</span></td><td>$2,681.33</td><td class="pos">+0.92</td><td>52%</td><td class="neg">-$96.10</td><td class="neg">-$32.18</td><td><span class="badge ok">ok</span></td></tr>
+              <tr><td class="sym">ETH/USD</td><td><span class="side-tag long">LONG</span></td><td>$1,970.85</td><td class="pos">+0.88</td><td>61%</td><td class="neg">-$72.40</td><td class="neg">-$29.56</td><td><span class="badge ok">ok</span></td></tr>
+              <tr><td class="sym">SOL/USD</td><td><span class="side-tag short">SHORT</span></td><td>$613.62</td><td class="neg">-0.94</td><td>78%</td><td class="neg">-$28.20</td><td class="neg">-$12.27</td><td><span class="badge warn">vol high</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <span class="dot"></span>
+          <span class="title">Recent Risk Events</span>
+          <span class="chip">last 24h</span>
+          <div class="right"><span class="chip">filter</span></div>
+        </div>
+        <div class="panel-body tight">
+          <table class="table">
+            <thead><tr><th>Time</th><th>Event</th><th>Detail</th><th>Action</th></tr></thead>
+            <tbody>
+              <tr><td class="dim">14:02:18</td><td><span class="badge ok">PASS</span></td><td>Pre-trade check · BTC/USD HOLD</td><td class="dim">no action</td></tr>
+              <tr><td class="dim">13:42:21</td><td><span class="badge warn">WARN</span></td><td>SOL volatility &gt; 75% · concentration</td><td class="dim">size reduced 30%</td></tr>
+              <tr><td class="dim">12:18:04</td><td><span class="badge ok">PASS</span></td><td>Pre-trade check · ETH/USD BUY</td><td class="dim">approved</td></tr>
+              <tr><td class="dim">10:14:08</td><td><span class="badge crit">BLOCK</span></td><td>EMA Cross · DD breach -12.4%</td><td class="neg">strategy paused</td></tr>
+              <tr><td class="dim">09:42:18</td><td><span class="badge ok">PASS</span></td><td>Pre-trade check · AVAX/USD BUY</td><td class="dim">approved</td></tr>
+              <tr><td class="dim">08:31:52</td><td><span class="badge warn">WARN</span></td><td>Correlation BTC↔ETH = 0.91</td><td class="dim">notice only</td></tr>
+              <tr><td class="dim">06:50:11</td><td><span class="badge ok">PASS</span></td><td>Pre-trade check · ARB/USD BUY</td><td class="dim">approved</td></tr>
+              <tr><td class="dim">04:18:04</td><td><span class="badge crit">BLOCK</span></td><td>Daily loss limit · -2.1% reached</td><td class="neg">trading halted 1h</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+  </main>
+</div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="tweaks-panel.jsx"></script>
+<div id="tweaks-root"></div>
+<script>
+window.TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+  "accent": "amber",
+  "density": "balanced"
+}/*EDITMODE-END*/;
+</script>
+<script type="text/babel" src="trion-tweaks.jsx"></script>
+
+<script src="trion-shell.js"></script>
+<script>
+TrionShell.render({ active: 'risk' });
+document.querySelector('.app').style.gridTemplateColumns = '200px 1fr';
+document.querySelector('.app').style.gridTemplateAreas = '"title title" "topbar topbar" "sidebar main"';
+
+// Semi-circle gauge
+function renderGauge(elId, value, max, label, status, statusCls) {
+  const el = document.getElementById(elId);
+  if (!el) return;
+  const w = 200, h = 120;
+  const cx = 100, cy = 100, r = 80;
+  const pct = Math.min(1, value/max);
+  // arc from 180° to 0°
+  const angle = Math.PI * (1 - pct);
+  const ex = cx + r * Math.cos(angle);
+  const ey = cy - r * Math.sin(angle);
+  const largeArc = pct > 0.5 ? 1 : 0;
+  const startX = cx - r, startY = cy;
+  const bgPath = `M${startX},${startY} A${r},${r} 0 0 1 ${cx + r},${cy}`;
+  const fgPath = `M${startX},${startY} A${r},${r} 0 ${largeArc} 1 ${ex.toFixed(2)},${ey.toFixed(2)}`;
+  const color = pct < 0.5 ? 'var(--pos)' : pct < 0.8 ? 'var(--warn)' : 'var(--neg)';
+  el.innerHTML = `
+    <svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">
+      <path d="${bgPath}" fill="none" stroke="var(--bg-3)" stroke-width="10" stroke-linecap="butt"/>
+      <path d="${fgPath}" fill="none" stroke="${color}" stroke-width="10" stroke-linecap="butt" filter="drop-shadow(0 0 6px ${color})"/>
+      <line x1="${cx}" y1="${cy}" x2="${ex}" y2="${ey}" stroke="${color}" stroke-width="1.5"/>
+      <circle cx="${cx}" cy="${cy}" r="4" fill="${color}"/>
+    </svg>
+    <div class="gauge-value">${value}${typeof value === 'number' && max === 100 ? '' : ''}</div>
+    <div class="gauge-label">${label}</div>
+    <div class="gauge-status ${statusCls}">${status}</div>
+  `;
+}
+
+renderGauge('gauge-composite', 42, 100, 'Score / 100', '● HEALTHY', 'pos');
+renderGauge('gauge-exposure', 38, 100, '% of equity', '● MODERATE', 'warn');
+renderGauge('gauge-concentration', '0.41', 1, 'HHI index', '● BALANCED', 'pos');
+
+// Limits
+(function(){
+  const el = document.getElementById('limits');
+  if (!el) return;
+  const data = [
+    { name: 'Max Total Exposure', desc: 'sum of all open notional / equity', val: '38%', cap: '60%', pct: 63, cls: 'warn' },
+    { name: 'Max Per-Asset Exposure', desc: 'BTC/USD largest', val: '26%', cap: '30%', pct: 87, cls: 'warn' },
+    { name: 'Max Concurrent Positions', desc: 'open positions count', val: '3', cap: '5', pct: 60, cls: 'ok' },
+    { name: 'Daily Loss Limit', desc: 'realized today', val: '+$247', cap: '-$500', pct: 0, cls: 'ok' },
+    { name: 'Max Drawdown', desc: 'from peak equity', val: '-1.2%', cap: '-8.0%', pct: 15, cls: 'ok' },
+    { name: 'Max Trades / Day', desc: 'submitted today', val: '12', cap: '40', pct: 30, cls: 'ok' },
+    { name: 'Min Strategy Confidence', desc: 'block if conf &lt;', val: '62%', cap: '≥ 55%', pct: 100, cls: 'ok' },
+    { name: 'Max Correlated Pairs', desc: 'pairs with ρ &gt; 0.85', val: '1', cap: '2', pct: 50, cls: 'ok' },
+    { name: 'Stop-Loss Required', desc: 'enforced on all entries', val: 'YES', cap: 'enforce', pct: 100, cls: 'ok' },
+    { name: 'Kill Switch Trigger', desc: 'intraday equity drop', val: '-1.2%', cap: '-5.0%', pct: 24, cls: 'ok' },
+  ];
+  el.innerHTML = data.map(d => `
+    <div class="limit-row">
+      <div>
+        <div class="lname">${d.name}</div>
+        <div class="ldesc">${d.desc}</div>
+        <div class="lprog"><div class="fill ${d.cls}" style="width:${d.pct}%"></div></div>
+      </div>
+      <div>
+        <div class="lval">${d.val}</div>
+        <div class="lcap">cap ${d.cap}</div>
+      </div>
+    </div>
+  `).join('');
+})();
+
+// Correlation matrix
+(function(){
+  const el = document.getElementById('corr-matrix');
+  if (!el) return;
+  const assets = ['BTC','ETH','SOL','AVAX','LINK','ARB'];
+  el.style.gridTemplateColumns = `48px repeat(${assets.length}, 1fr)`;
+  // synthetic symmetric matrix
+  const seed = (a,b) => {
+    if (a === b) return 1;
+    const k = a*7 + b*13;
+    return 0.45 + ((k * 9301 + 49297) % 233280) / 233280 * 0.5;
+  };
+  let html = '<div class="hm-cell head"></div>';
+  assets.forEach(a => html += `<div class="hm-cell head">${a}</div>`);
+  assets.forEach((a, i) => {
+    html += `<div class="hm-cell head">${a}</div>`;
+    assets.forEach((b, j) => {
+      const v = i === j ? 1 : seed(Math.min(i,j), Math.max(i,j));
+      const intensity = (v - 0.4) / 0.6;
+      const color = v > 0.85 ? `rgba(255,46,68,${intensity*0.55})` :
+                    v > 0.7  ? `rgba(255,176,32,${intensity*0.4})` :
+                               `rgba(0,217,255,${intensity*0.25})`;
+      const txt = v > 0.85 ? 'var(--neg)' : v > 0.7 ? 'var(--warn)' : 'var(--txt-1)';
+      html += `<div class="hm-cell" style="background:${color}; color:${txt}">${v.toFixed(2)}</div>`;
+    });
+  });
+  el.innerHTML = html;
+})();
+</script>
+</body>
+</html>

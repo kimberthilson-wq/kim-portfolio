@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Trion · Strategies</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="trion.css">
+<style>
+  .strat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .strat-card { background: var(--bg-1); border: 1px solid var(--line); padding: 16px; position: relative; }
+  .strat-card.draft { border-style: dashed; opacity: .85; }
+  .strat-name { font-family: var(--mono); font-size: 16px; font-weight: 600; color: var(--txt-0); letter-spacing: .02em; }
+  .strat-desc { font-family: var(--mono); font-size: 11px; color: var(--txt-2); margin-top: 4px; line-height: 1.5; }
+  .strat-meta { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+  .strat-meta .lbl { font-family: var(--mono); font-size: 9px; color: var(--txt-3); letter-spacing: .15em; text-transform: uppercase; }
+  .strat-meta .v { font-family: var(--mono); font-size: 14px; color: var(--txt-0); margin-top: 3px; font-weight: 500; }
+  .strat-acts { margin-top: 14px; display: flex; gap: 8px; }
+  .strat-toggle { display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px; background: var(--bg-2); border: 1px solid var(--line); border-radius: 2px; font-family: var(--mono); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; }
+  .strat-toggle.on { color: var(--pos); border-color: rgba(0,255,157,.3); background: rgba(0,255,157,.05); }
+  .strat-toggle.on::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--pos); box-shadow: 0 0 6px var(--pos-glow); }
+  .strat-toggle.off::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--txt-3); }
+</style>
+</head>
+<body data-accent="amber" data-density="balanced">
+<div class="app">
+  <div id="shell-root" style="display:contents"></div>
+  <main class="page-main">
+    <div class="page-head">
+      <div>
+        <div class="page-title"><span class="crumb">// Trading /</span> Strategies</div>
+        <div class="page-sub">4 active · 2 drafts · last edit 13:42:21</div>
+      </div>
+      <div class="page-actions">
+        <button class="btn">Import</button>
+        <button class="btn">Library</button>
+        <button class="btn primary">+ New Strategy</button>
+      </div>
+    </div>
+
+    <div class="kpi-strip">
+      <div class="kpi"><div class="lbl">Active</div><div class="val pos">4</div><div class="delta dim">emitting signals</div></div>
+      <div class="kpi"><div class="lbl">Drafts</div><div class="val">2</div><div class="delta dim">awaiting backtest</div></div>
+      <div class="kpi"><div class="lbl">Top Performer</div><div class="val">RSI MR</div><div class="delta pos">+12.4% · sharpe 2.18</div></div>
+      <div class="kpi"><div class="lbl">Worst Performer</div><div class="val">EMA Cross</div><div class="delta neg">-4.2% · paused</div></div>
+      <div class="kpi"><div class="lbl">Total Signals 24h</div><div class="val">97</div><div class="delta dim">avg conf 64%</div></div>
+    </div>
+
+    <div style="font-family:var(--mono); font-size:10px; color:var(--txt-3); letter-spacing:.2em; text-transform:uppercase; padding:8px 4px;">// Active</div>
+    <div class="strat-grid" style="margin-bottom:16px">
+      <div class="strat-card">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start">
+          <div><div class="strat-name">RSI Mean-Revert</div><div class="strat-desc">Buy oversold (RSI&lt;30), sell overbought (RSI&gt;70). 15m TF. SL 1.2% · TP 2.8%.</div></div>
+          <span class="strat-toggle on">Active</span>
+        </div>
+        <div class="strat-meta">
+          <div><div class="lbl">Net 30d</div><div class="v pos">+12.4%</div></div>
+          <div><div class="lbl">Sharpe</div><div class="v">2.18</div></div>
+          <div><div class="lbl">Win %</div><div class="v">68.8</div></div>
+          <div><div class="lbl">Trades</div><div class="v">48</div></div>
+        </div>
+        <div class="strat-acts"><button class="btn">Edit</button><button class="btn">Backtest</button><button class="btn">Logs</button></div>
+      </div>
+
+      <div class="strat-card">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start">
+          <div><div class="strat-name">Trend Follow v2</div><div class="strat-desc">EMA21/55 cross with ADX&gt;25 filter. 1h TF. Trailing stop 1.8 ATR.</div></div>
+          <span class="strat-toggle on">Active</span>
+        </div>
+        <div class="strat-meta">
+          <div><div class="lbl">Net 30d</div><div class="v pos">+18.2%</div></div>
+          <div><div class="lbl">Sharpe</div><div class="v">1.94</div></div>
+          <div><div class="lbl">Win %</div><div class="v">62.5</div></div>
+          <div><div class="lbl">Trades</div><div class="v">32</div></div>
+        </div>
+        <div class="strat-acts"><button class="btn">Edit</button><button class="btn">Backtest</button><button class="btn">Logs</button></div>
+      </div>
+
+      <div class="strat-card">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start">
+          <div><div class="strat-name">Breakout Fade</div><div class="strat-desc">Fade false breakouts at session highs/lows. 15m TF. 2σ confirmation.</div></div>
+          <span class="strat-toggle on">Active</span>
+        </div>
+        <div class="strat-meta">
+          <div><div class="lbl">Net 30d</div><div class="v pos">+4.1%</div></div>
+          <div><div class="lbl">Sharpe</div><div class="v">0.92</div></div>
+          <div><div class="lbl">Win %</div><div class="v warn">50.0</div></div>
+          <div><div class="lbl">Trades</div><div class="v">62</div></div>
+        </div>
+        <div class="strat-acts"><button class="btn">Edit</button><button class="btn">Backtest</button><button class="btn">Logs</button></div>
+      </div>
+
+      <div class="strat-card">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start">
+          <div><div class="strat-name">EMA Cross <span class="badge crit" style="margin-left:8px">PAUSED</span></div><div class="strat-desc">Simple EMA9/21 cross. Performing poorly in current regime — auto-paused.</div></div>
+          <span class="strat-toggle off">Paused</span>
+        </div>
+        <div class="strat-meta">
+          <div><div class="lbl">Net 30d</div><div class="v neg">-4.2%</div></div>
+          <div><div class="lbl">Sharpe</div><div class="v neg">-0.32</div></div>
+          <div><div class="lbl">Win %</div><div class="v neg">0.0</div></div>
+          <div><div class="lbl">Trades</div><div class="v">18</div></div>
+        </div>
+        <div class="strat-acts"><button class="btn">Edit</button><button class="btn">Backtest</button><button class="btn">Resume</button></div>
+      </div>
+    </div>
+
+    <div style="font-family:var(--mono); font-size:10px; color:var(--txt-3); letter-spacing:.2em; text-transform:uppercase; padding:8px 4px;">// Drafts</div>
+    <div class="strat-grid">
+      <div class="strat-card draft">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start">
+          <div><div class="strat-name">Volatility Breakout</div><div class="strat-desc">Long ATR expansion + volume confirmation. Built from chat suggestion 13:42.</div></div>
+          <span class="badge info">DRAFT</span>
+        </div>
+        <div class="strat-meta">
+          <div><div class="lbl">Status</div><div class="v info">Awaiting BT</div></div>
+          <div><div class="lbl">Created</div><div class="v" style="font-size:11px">13:42:21</div></div>
+          <div><div class="lbl">Source</div><div class="v" style="font-size:11px">AI Chat</div></div>
+          <div><div class="lbl">Iter</div><div class="v">v0.2</div></div>
+        </div>
+        <div class="strat-acts"><button class="btn">Edit Code</button><button class="btn primary">Run Backtest</button><button class="btn">Discard</button></div>
+      </div>
+
+      <div class="strat-card draft">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start">
+          <div><div class="strat-name">Funding Rate Arb</div><div class="strat-desc">Long spot, short perp when funding &gt; 0.05%. Cross-venue.</div></div>
+          <span class="badge info">DRAFT</span>
+        </div>
+        <div class="strat-meta">
+          <div><div class="lbl">Status</div><div class="v warn">Needs venue</div></div>
+          <div><div class="lbl">Created</div><div class="v" style="font-size:11px">May 1 · 22:18</div></div>
+          <div><div class="lbl">Source</div><div class="v" style="font-size:11px">Manual</div></div>
+          <div><div class="lbl">Iter</div><div class="v">v0.1</div></div>
+        </div>
+        <div class="strat-acts"><button class="btn">Edit Code</button><button class="btn">Configure</button><button class="btn">Discard</button></div>
+      </div>
+    </div>
+
+  </main>
+</div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="tweaks-panel.jsx"></script>
+<div id="tweaks-root"></div>
+<script>window.TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{"accent":"amber","density":"balanced"}/*EDITMODE-END*/;</script>
+<script type="text/babel" src="trion-tweaks.jsx"></script>
+<script src="trion-shell.js"></script>
+<script>
+TrionShell.render({ active: 'strategies' });
+document.querySelector('.app').style.gridTemplateColumns = '200px 1fr';
+document.querySelector('.app').style.gridTemplateAreas = '"title title" "topbar topbar" "sidebar main"';
+</script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Trion · Logs</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="trion.css">
+<style>
+  .log-toolbar { display: flex; gap: 8px; align-items: center; padding: 10px 14px; background: var(--bg-1); border: 1px solid var(--line); border-bottom: none; }
+  .log-search { flex: 1; background: var(--bg-3); border: 1px solid var(--line-2); padding: 7px 10px; color: var(--txt-0); font-family: var(--mono); font-size: 11px; }
+  .log-search:focus { outline: none; border-color: var(--acc); }
+  .log-pill { font-family: var(--mono); font-size: 10px; padding: 5px 9px; border: 1px solid var(--line-2); background: var(--bg-2); color: var(--txt-2); cursor: pointer; letter-spacing: .08em; }
+  .log-pill.on { background: rgba(255,176,0,.1); border-color: var(--acc); color: var(--acc); }
+  .log-pill.err.on { background: rgba(255,46,68,.1); border-color: var(--neg); color: var(--neg); }
+  .log-pill.warn.on { background: rgba(255,176,0,.1); border-color: var(--warn); color: var(--warn); }
+  .log-pill.info.on { background: rgba(0,217,255,.1); border-color: var(--info); color: var(--info); }
+  .log-stream { background: #050507; border: 1px solid var(--line); height: 580px; overflow-y: auto; font-family: var(--mono); font-size: 11px; }
+  .log-line { display: grid; grid-template-columns: 96px 60px 130px 1fr; gap: 12px; padding: 3px 14px; border-bottom: 1px solid rgba(255,255,255,.02); }
+  .log-line:hover { background: rgba(255,255,255,.02); }
+  .log-line .lt { color: var(--txt-3); }
+  .log-line .ll { font-weight: 600; letter-spacing: .08em; font-size: 9.5px; padding-top: 1px; }
+  .log-line .ls { color: var(--info); }
+  .log-line .lm { color: var(--txt-1); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .log-line .lm .k { color: var(--acc); }
+  .log-line .lm .v { color: var(--pos); }
+  .log-line.err { background: rgba(255,46,68,.04); }
+  .log-line.err .ll { color: var(--neg); }
+  .log-line.err .lm { color: #ffb8c2; }
+  .log-line.warn .ll { color: var(--warn); }
+  .log-line.info .ll { color: var(--info); }
+  .log-line.debug .ll { color: var(--txt-3); }
+  .log-line.ok .ll { color: var(--pos); }
+  .log-foot { padding: 10px 14px; background: var(--bg-1); border: 1px solid var(--line); border-top: none; display: flex; justify-content: space-between; align-items: center; font-family: var(--mono); font-size: 10px; color: var(--txt-3); }
+  .live-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--pos); display: inline-block; box-shadow: 0 0 6px var(--pos-glow); animation: pulse 1.4s ease-in-out infinite; margin-right: 6px; }
+</style>
+</head>
+<body data-accent="amber" data-density="balanced">
+<div class="app">
+  <div id="shell-root" style="display:contents"></div>
+  <main class="page-main">
+    <div class="page-head">
+      <div><div class="page-title"><span class="crumb">// Observability /</span> Logs</div><div class="page-sub"><span class="live-dot"></span>Streaming · 142 lines/sec · loki-prod-eu · last 30m</div></div>
+      <div class="page-actions"><button class="btn">Pause</button><button class="btn">Tail</button><button class="btn primary">Export Range</button></div>
+    </div>
+
+    <div class="kpi-strip">
+      <div class="kpi"><div class="lbl">Lines / sec</div><div class="val">142</div><div class="delta dim">avg over 30m</div></div>
+      <div class="kpi"><div class="lbl">Errors / 5m</div><div class="val neg">14</div><div class="delta neg">+12 vs last</div></div>
+      <div class="kpi"><div class="lbl">Warnings / 5m</div><div class="val warn">38</div><div class="delta dim">stable</div></div>
+      <div class="kpi"><div class="lbl">Sources</div><div class="val">7</div><div class="delta dim">all reporting</div></div>
+    </div>
+
+    <div class="log-toolbar">
+      <input class="log-search" placeholder='&gt; search · "ETH/USD" worker:model-rsi level:err' value='level:err OR level:warn worker:*'>
+      <span class="log-pill err on">ERR · 14</span>
+      <span class="log-pill warn on">WARN · 38</span>
+      <span class="log-pill info on">INFO · 1.2k</span>
+      <span class="log-pill">DEBUG · 4.8k</span>
+      <span class="log-pill">TRACE</span>
+    </div>
+
+    <div class="log-stream" id="logs"></div>
+
+    <div class="log-foot">
+      <div><span class="live-dot"></span>Live · auto-scroll on · 14:02:18.142</div>
+      <div>showing 86 of 6,247 · filters: <span style="color:var(--acc)">level:err OR warn</span></div>
+    </div>
+  </main>
+</div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="tweaks-panel.jsx"></script>
+<div id="tweaks-root"></div>
+<script>window.TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{"accent":"amber","density":"balanced"}/*EDITMODE-END*/;</script>
+<script type="text/babel" src="trion-tweaks.jsx"></script>
+<script src="trion-shell.js"></script>
+<script>
+TrionShell.render({ active: 'logs' });
+document.querySelector('.app').style.gridTemplateColumns = '200px 1fr';
+document.querySelector('.app').style.gridTemplateAreas = '"title title" "topbar topbar" "sidebar main"';
+(function(){
+  const lines = [
+    ['14:02:18.142','ERR ','model-rsi','OOMKilled · pid=4821 · resident=1.2GB limit=1GB · restart=14'],
+    ['14:02:18.098','WARN','feature-eng','feature.macd latency=312ms exceeds budget=200ms'],
+    ['14:02:18.041','INFO','orchestrator','signal.evaluate ETH/USD → BUY confidence=87.3% strategy=ema-cross'],
+    ['14:02:17.984','INFO','market-feed','tick ETH/USD bid=3247.81 ask=3247.92 spread=0.11'],
+    ['14:02:17.842','OK  ','publisher','kafka.produce signals.live partition=2 offset=8841234'],
+    ['14:02:17.781','DBG ','risk-engine','position-size symbol=ETH/USD notional=24800 leverage=2.1x'],
+    ['14:02:17.642','INFO','feature-eng','rsi(14)=68.2 macd_hist=+0.0034 ema-cross=bullish'],
+    ['14:02:17.598','WARN','model-ema','prediction confidence=42% below threshold=60% · skipping'],
+    ['14:02:17.481','INFO','orchestrator','signal.evaluate BTC/USD → HOLD confidence=58.4% strategy=rsi-mean-rev'],
+    ['14:02:17.342','OK  ','auth','token.verify user=svc-trader-01 ttl=3284s'],
+    ['14:02:17.198','ERR ','model-rsi','CUDA out of memory · attempting fallback to CPU'],
+    ['14:02:17.084','INFO','market-feed','tick BTC/USD bid=68421.50 ask=68422.10 spread=0.60'],
+    ['14:02:16.984','DBG ','feature-eng','vol(20)=0.0142 atr(14)=18.4 stoch_k=72.1'],
+    ['14:02:16.842','INFO','publisher','signal.published id=7a3f8e21 latency=42ms'],
+    ['14:02:16.781','WARN','planner','strategy ema-cross drawdown=-2.4% approaching limit -3.0%'],
+    ['14:02:16.642','OK  ','orchestrator','model.inference rsi-momentum ms=124 confidence=87.3'],
+    ['14:02:16.481','INFO','market-feed','tick SOL/USD bid=142.84 ask=142.91 spread=0.07'],
+    ['14:02:16.342','ERR ','model-rsi','heartbeat missed · last_beat=14:02:14.121 · marking unhealthy'],
+    ['14:02:16.198','INFO','orchestrator','signal.evaluate SOL/USD → SELL confidence=72.8% strategy=mean-rev'],
+    ['14:02:16.084','DBG ','risk-engine','var(0.99,1d)=24800 limit=50000 utilization=49.6%'],
+    ['14:02:15.984','OK  ','publisher','audit.log entry_id=ax-882741 action=signal.fired'],
+    ['14:02:15.842','INFO','feature-eng','feature.compute batch_size=32 ms=18.4'],
+    ['14:02:15.781','WARN','feature-eng','symbol=DOGE/USD missing 2 ticks in last 5s · interpolating'],
+    ['14:02:15.642','INFO','market-feed','tick AVAX/USD bid=42.18 ask=42.21 spread=0.03'],
+    ['14:02:15.481','OK  ','orchestrator','health.check 6/7 workers healthy · 1 down=model-ema'],
+    ['14:02:15.342','ERR ','model-rsi','restart loop · attempt 14/16 · cooldown=60s'],
+    ['14:02:15.198','INFO','planner','rebalance triggered · strategies_active=12 · conviction_avg=0.74'],
+    ['14:02:15.084','DBG ','feature-eng','cache.hit ratio=0.842 size=4.2MB entries=8841'],
+  ];
+  const out = document.getElementById('logs');
+  const lvlClass = { 'ERR ':'err','WARN':'warn','INFO':'info','DBG ':'debug','OK  ':'ok' };
+  const all = [];
+  for (let i=0;i<3;i++) lines.forEach(l => all.push(l));
+  out.innerHTML = all.map((l, i) => {
+    const cls = lvlClass[l[1]] || 'info';
+    let msg = l[3].replace(/(\w+)=([\w./+-]+)/g, '<span class="k">$1</span>=<span class="v">$2</span>');
+    return `<div class="log-line ${cls}"><div class="lt">${l[0]}</div><div class="ll">${l[1].trim()}</div><div class="ls">${l[2]}</div><div class="lm">${msg}</div></div>`;
+  }).join('');
+  out.scrollTop = out.scrollHeight - 580;
+})();
+</script>
+</body>
+</html>

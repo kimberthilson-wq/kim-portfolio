@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Trion · Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="trion.css">
+</head>
+<body data-accent="amber" data-density="balanced">
+
+<div class="app">
+  <div id="shell-root" style="display:contents"></div>
+
+  <main class="page-main">
+    <div class="page-head">
+      <div>
+        <div class="page-title">
+          <span class="crumb">// Trading /</span>
+          Portfolio
+        </div>
+        <div class="page-sub">Paper account · 3 open positions · last sync 14:02:18.142</div>
+      </div>
+      <div class="page-actions">
+        <button class="btn">Export CSV</button>
+        <button class="btn">Reset Paper</button>
+        <button class="btn primary">+ Open Position</button>
+      </div>
+    </div>
+
+    <!-- KPI strip -->
+    <div class="kpi-strip">
+      <div class="kpi">
+        <div class="lbl">Equity</div>
+        <div class="val">$10,247.18</div>
+        <div class="delta pos">+$247.18 (+2.47%)</div>
+        <svg class="spark" viewBox="0 0 60 22" preserveAspectRatio="none"><polyline fill="none" stroke="var(--pos)" stroke-width="1.2" points="0,18 5,16 10,17 15,14 20,15 25,12 30,13 35,9 40,10 45,7 50,8 55,5 60,4"/></svg>
+      </div>
+      <div class="kpi">
+        <div class="lbl">Realized P&amp;L</div>
+        <div class="val pos">+$182.40</div>
+        <div class="delta dim">28 trades · 64% win</div>
+      </div>
+      <div class="kpi">
+        <div class="lbl">Unrealized</div>
+        <div class="val pos">+$103.02</div>
+        <div class="delta dim">3 positions</div>
+      </div>
+      <div class="kpi">
+        <div class="lbl">Exposure</div>
+        <div class="val">38<span class="dim" style="font-size:14px">%</span></div>
+        <div class="delta warn">cap 60%</div>
+      </div>
+      <div class="kpi">
+        <div class="lbl">Max Drawdown</div>
+        <div class="val">-3.8<span class="dim" style="font-size:14px">%</span></div>
+        <div class="delta dim">peak 14d ago</div>
+      </div>
+    </div>
+
+    <!-- Equity curve + allocation -->
+    <div class="grid-portfolio" style="margin-bottom:14px">
+      <section class="panel">
+        <div class="panel-head">
+          <span class="dot"></span>
+          <span class="title">Equity Curve · 30d</span>
+          <span class="chip">paper</span>
+          <div class="right">
+            <span class="chip mono">start <span style="color:var(--txt-0)">$10,000.00</span></span>
+            <span class="chip mono">peak <span class="pos">$10,312.40</span></span>
+            <span class="chip mono">now <span class="pos">$10,247.18</span></span>
+          </div>
+        </div>
+        <div class="curve-wrap" id="equity-chart">
+          <div class="curve-overlay">
+            net <b class="pos">+$247.18</b><br/>
+            sharpe <b>1.42</b><br/>
+            sortino <b>2.11</b>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <span class="dot"></span>
+          <span class="title">Allocation</span>
+          <span class="chip">by exposure</span>
+        </div>
+        <div class="panel-body tight">
+          <div class="alloc-list" id="alloc"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Open positions table -->
+    <section class="panel" style="margin-bottom:14px">
+      <div class="panel-head">
+        <span class="dot"></span>
+        <span class="title">Open Positions</span>
+        <span class="chip">3 positions</span>
+        <div class="right">
+          <span class="chip mono">net <span class="pos">+$103.02</span></span>
+          <span class="chip mono">avg hold <span style="color:var(--txt-0)">2h 14m</span></span>
+        </div>
+      </div>
+      <div class="panel-body tight">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Symbol</th><th>Side</th><th>Size</th><th>Entry</th><th>Mark</th>
+              <th>P&amp;L</th><th>%</th><th>SL / TP</th><th>Strategy</th><th>Opened</th><th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="sym">BTC/USD</td>
+              <td><span class="side-tag long">LONG</span></td>
+              <td>0.0420</td>
+              <td>62,140.00</td>
+              <td>63,841.20</td>
+              <td class="pos">+$71.45</td>
+              <td class="pos">+2.74%</td>
+              <td class="dim">61,396 / 63,950</td>
+              <td>RSI Mean-Revert</td>
+              <td class="dim">12:04:18</td>
+              <td><span class="btn" style="padding:3px 8px;font-size:9.5px">Close</span></td>
+            </tr>
+            <tr>
+              <td class="sym">ETH/USD</td>
+              <td><span class="side-tag long">LONG</span></td>
+              <td>0.620</td>
+              <td>3,142.10</td>
+              <td>3,178.80</td>
+              <td class="pos">+$22.75</td>
+              <td class="pos">+1.16%</td>
+              <td class="dim">3,094 / 3,221</td>
+              <td>Trend Follow v2</td>
+              <td class="dim">09:41:02</td>
+              <td><span class="btn" style="padding:3px 8px;font-size:9.5px">Close</span></td>
+            </tr>
+            <tr>
+              <td class="sym">SOL/USD</td>
+              <td><span class="side-tag short">SHORT</span></td>
+              <td>4.20</td>
+              <td>148.20</td>
+              <td>146.10</td>
+              <td class="pos">+$8.82</td>
+              <td class="pos">+1.41%</td>
+              <td class="dim">151.20 / 144.10</td>
+              <td>Breakout Fade</td>
+              <td class="dim">14:22:51</td>
+              <td><span class="btn" style="padding:3px 8px;font-size:9.5px">Close</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Performance + Recent closed -->
+    <div class="grid-2">
+      <section class="panel">
+        <div class="panel-head">
+          <span class="dot"></span>
+          <span class="title">Performance · By Strategy</span>
+          <span class="chip">30d</span>
+        </div>
+        <div class="panel-body tight">
+          <table class="table">
+            <thead><tr><th>Strategy</th><th>Trades</th><th>Win %</th><th>Net</th><th>Avg P&amp;L</th><th>Sharpe</th></tr></thead>
+            <tbody>
+              <tr><td class="sym">RSI Mean-Revert</td><td>12</td><td class="pos">66.7%</td><td class="pos">+$112.40</td><td class="pos">+$9.37</td><td>1.81</td></tr>
+              <tr><td class="sym">Trend Follow v2</td><td>8</td><td class="pos">62.5%</td><td class="pos">+$84.20</td><td class="pos">+$10.53</td><td>1.42</td></tr>
+              <tr><td class="sym">Breakout Fade</td><td>6</td><td class="warn">50.0%</td><td class="pos">+$28.10</td><td class="pos">+$4.68</td><td>0.91</td></tr>
+              <tr><td class="sym">EMA Cross</td><td>2</td><td class="neg">0.0%</td><td class="neg">-$42.30</td><td class="neg">-$21.15</td><td class="neg">-0.42</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <span class="dot"></span>
+          <span class="title">Recently Closed</span>
+          <span class="chip">last 6</span>
+        </div>
+        <div class="panel-body tight">
+          <table class="table">
+            <thead><tr><th>Symbol</th><th>Side</th><th>P&amp;L</th><th>Held</th><th>Strategy</th><th>Closed</th></tr></thead>
+            <tbody>
+              <tr><td class="sym">BTC/USD</td><td><span class="side-tag long">LONG</span></td><td class="pos">+$42.10</td><td class="dim">3h 12m</td><td>RSI Mean-Revert</td><td class="dim">11:48</td></tr>
+              <tr><td class="sym">SOL/USD</td><td><span class="side-tag long">LONG</span></td><td class="neg">-$18.40</td><td class="dim">42m</td><td>Breakout Fade</td><td class="dim">10:22</td></tr>
+              <tr><td class="sym">ETH/USD</td><td><span class="side-tag short">SHORT</span></td><td class="pos">+$31.20</td><td class="dim">1h 50m</td><td>Trend Follow v2</td><td class="dim">09:14</td></tr>
+              <tr><td class="sym">AVAX/USD</td><td><span class="side-tag long">LONG</span></td><td class="pos">+$12.80</td><td class="dim">2h 04m</td><td>RSI Mean-Revert</td><td class="dim">07:32</td></tr>
+              <tr><td class="sym">ARB/USD</td><td><span class="side-tag long">LONG</span></td><td class="pos">+$8.40</td><td class="dim">28m</td><td>Trend Follow v2</td><td class="dim">06:50</td></tr>
+              <tr><td class="sym">LINK/USD</td><td><span class="side-tag short">SHORT</span></td><td class="neg">-$6.20</td><td class="dim">1h 14m</td><td>EMA Cross</td><td class="dim">04:18</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+  </main>
+</div>
+
+<!-- React + tweaks -->
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="tweaks-panel.jsx"></script>
+<div id="tweaks-root"></div>
+<script>
+window.TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+  "accent": "amber",
+  "density": "balanced"
+}/*EDITMODE-END*/;
+</script>
+<script type="text/babel" src="trion-tweaks.jsx"></script>
+
+<script src="trion-shell.js"></script>
+<script>
+TrionShell.render({ active: 'portfolio' });
+
+// Override grid layout so .page-main fills correctly
+document.querySelector('.app').style.gridTemplateColumns = '200px 1fr';
+document.querySelector('.app').style.gridTemplateAreas = '"title title" "topbar topbar" "sidebar main"';
+
+// Equity curve
+(function(){
+  const el = document.getElementById('equity-chart');
+  if (!el) return;
+  const w = 1000, h = 280;
+  const padL = 8, padR = 60, padT = 14, padB = 14;
+  // generate fake equity curve
+  const N = 90;
+  let v = 10000;
+  const data = [];
+  for (let i=0;i<N;i++){
+    v += (Math.random()-.45) * 35;
+    data.push(v);
+  }
+  data[N-1] = 10247.18;
+  const min = Math.min(...data), max = Math.max(...data);
+  const range = max - min || 1;
+  const pts = data.map((p,i) => {
+    const x = padL + (i/(N-1)) * (w - padL - padR);
+    const y = padT + (1 - (p - min)/range) * (h - padT - padB);
+    return [x,y];
+  });
+  const line = pts.map((p,i) => (i===0?'M':'L') + p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ');
+  const area = line + ` L${pts[pts.length-1][0]},${h-padB} L${pts[0][0]},${h-padB} Z`;
+  // baseline at start value
+  const baselineY = padT + (1 - (10000 - min)/range) * (h - padT - padB);
+  // y-labels
+  let labels = '';
+  for (let i=0;i<5;i++){
+    const p = min + (range * i / 4);
+    const y = padT + (1 - (p - min)/range) * (h - padT - padB);
+    labels += `<line x1="${padL}" x2="${w-padR}" y1="${y}" y2="${y}" stroke="var(--line)" stroke-dasharray="2,3" stroke-width="1"/>
+      <text x="${w-padR+6}" y="${y+3}" fill="var(--txt-3)" font-family="JetBrains Mono" font-size="9.5">$${Math.round(p).toLocaleString()}</text>`;
+  }
+  el.insertAdjacentHTML('beforeend', `
+    <svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none">
+      ${labels}
+      <line x1="${padL}" x2="${w-padR}" y1="${baselineY}" y2="${baselineY}" stroke="var(--txt-3)" stroke-dasharray="4,4" stroke-width="1" opacity=".5"/>
+      <path d="${area}" fill="url(#eqgrad)" opacity=".25"/>
+      <path d="${line}" fill="none" stroke="var(--pos)" stroke-width="1.6" filter="drop-shadow(0 0 4px rgba(0,255,157,.4))"/>
+      <defs>
+        <linearGradient id="eqgrad" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0%" stop-color="var(--pos)" stop-opacity=".4"/>
+          <stop offset="100%" stop-color="var(--pos)" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+    </svg>
+  `);
+})();
+
+// Allocation list
+(function(){
+  const el = document.getElementById('alloc');
+  if (!el) return;
+  const data = [
+    { sym: 'BTC/USD', pct: 41, amt: '$2,681.33' },
+    { sym: 'ETH/USD', pct: 30, amt: '$1,970.85' },
+    { sym: 'SOL/USD', pct: 15, amt: '$613.62'  },
+    { sym: 'AVAX/USD',pct: 8,  amt: '$320.40'  },
+    { sym: 'CASH',    pct: 6,  amt: '$615.00'  },
+  ];
+  el.innerHTML = data.map(d => `
+    <div class="alloc-row">
+      <span class="sym">${d.sym}</span>
+      <div class="alloc-bar"><div class="fill" style="width:${d.pct}%"></div></div>
+      <span class="pct">${d.pct}%</span>
+      <span class="amt">${d.amt}</span>
+    </div>
+  `).join('');
+})();
+</script>
+</body>
+</html>
